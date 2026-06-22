@@ -17,7 +17,8 @@ import { Disposable, } from '../../../../base/common/lifecycle.js';
 import { IFileService } from '../../../../platform/files/common/files.js';
 import { joinPath } from '../../../../base/common/resources.js';
 import { IWorkbenchLayoutService, Parts } from '../../../services/layout/browser/layoutService.js';
-import { GettingStartedEditorOptions, GettingStartedInput, gettingStartedInputTypeId } from './gettingStartedInput.js';
+import { GettingStartedEditorOptions, GettingStartedInput } from './gettingStartedInput.js';
+import { AdvayamHomeInput } from '../../advayam/browser/advayamHomeInput.js';
 import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
 import { IStorageService, StorageScope, StorageTarget } from '../../../../platform/storage/common/storage.js';
 import { getTelemetryLevel } from '../../../../platform/telemetry/common/telemetryUtils.js';
@@ -68,6 +69,30 @@ export class StartupPageEditorResolverContribution extends Disposable implements
 				createEditorInput: ({ options }) => {
 					return {
 						editor: this.instantiationService.createInstance(GettingStartedInput, options as GettingStartedEditorOptions),
+						options: {
+							...options,
+							pinned: false
+						}
+					};
+				}
+			}
+		));
+
+		this._register(editorResolverService.registerEditor(
+			`${AdvayamHomeInput.RESOURCE.scheme}:/**`,
+			{
+				id: AdvayamHomeInput.ID,
+				label: localize('advayam.displayName', "Advayam Page"),
+				priority: RegisteredEditorPriority.builtin,
+			},
+			{
+				singlePerResource: true,
+				canSupportResource: uri => uri.scheme === AdvayamHomeInput.RESOURCE.scheme,
+			},
+			{
+				createEditorInput: ({ options }) => {
+					return {
+						editor: this.instantiationService.createInstance(AdvayamHomeInput),
 						options: {
 							...options,
 							pinned: false
@@ -203,25 +228,21 @@ export class StartupPageRunnerContribution extends Disposable implements IWorkbe
 	}
 
 	private async openGettingStarted(showTelemetryNotice?: boolean) {
-		const startupEditorTypeID = gettingStartedInputTypeId;
 		const editor = this.editorService.activeEditor;
 
 		// Ensure that the welcome editor won't get opened more than once
-		if (editor?.typeId === startupEditorTypeID || this.editorService.editors.some(e => e.typeId === startupEditorTypeID)) {
+		if (editor?.typeId === AdvayamHomeInput.ID || this.editorService.editors.some(e => e.typeId === AdvayamHomeInput.ID)) {
 			return;
 		}
 
-		if (startupEditorTypeID === gettingStartedInputTypeId) {
-			this.editorService.openEditor({
-				resource: GettingStartedInput.RESOURCE,
-				options: {
-					index: editor ? 0 : undefined,
-					pinned: false,
-					preserveFocus: this.shouldPreserveFocus(),
-					...{ showTelemetryNotice }
-				},
-			});
-		}
+		this.editorService.openEditor({
+			resource: AdvayamHomeInput.RESOURCE,
+			options: {
+				index: editor ? 0 : undefined,
+				pinned: false,
+				preserveFocus: this.shouldPreserveFocus()
+			},
+		});
 	}
 
 	private shouldPreserveFocus(): boolean {

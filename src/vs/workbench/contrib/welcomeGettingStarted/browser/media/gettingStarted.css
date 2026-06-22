@@ -43,7 +43,8 @@
 	padding: 5px 0 0;
 	margin: 0;
 	border: none;
-	font-weight: normal;
+	color: #ff8c00;
+	font-weight: 700;
 	font-size: 2.7em;
 	white-space: nowrap;
 }
@@ -58,6 +59,7 @@
 	margin-top: .6em;
 	font-size: 2em;
 	display: block;
+	color: #f5f5f5;
 }
 
 .monaco-workbench.hc-black .part.editor > .content .gettingStartedContainer .subtitle,
@@ -110,11 +112,11 @@
 	max-width: 1200px;
 	margin: 0 auto;
 	grid-template-rows: 25% minmax(min-content, auto) min-content;
-	grid-template-columns: 1fr 6fr 1fr 6fr 1fr;
+	grid-template-columns: repeat(3, 1fr);
 	grid-template-areas:
-		".  header header header ."
-		". left-column . right-column ."
-		". footer footer footer .";
+	"header header header"
+	"left-column right-column right-column"
+	"footer footer footer";
 }
 
 .monaco-workbench .part.editor > .content .gettingStartedContainer.width-constrained .gettingStartedSlideCategories > .gettingStartedCategoriesContainer {
@@ -994,8 +996,8 @@
 }
 
 .monaco-workbench .part.editor > .content .gettingStartedContainer {
-	background: var(--vscode-welcomePage-background);
-	color: var(--vscode-foreground);
+	background: #0b0b0b;
+	color: #ff8c00;
 }
 
 .monaco-workbench .part.editor > .content .gettingStartedContainer .description {
@@ -1025,12 +1027,15 @@
 }
 
 .monaco-workbench .part.editor > .content .gettingStartedContainer button {
-	background: var(--vscode-welcomePage-tileBackground);
+	background: #151515;
+	border: 1px solid #ff8c00;
+	border-radius: 12px;
 }
 
-.monaco-workbench .part.editor > .content .gettingStartedContainer button:hover {
-	background: var(--vscode-welcomePage-tileHoverBackground);
-	outline-color: var(--vscode-contrastActiveBorder, var(--vscode-focusBorder));
+.monaco-workbench .part.editor > .content .gettingStartedContainer .getting-started-category:hover {
+	background: #1a1a1a;
+	border-color: #ff8c00;
+	box-shadow: 0 0 12px rgba(255,140,0,0.4);
 }
 
 .monaco-workbench .part.editor > .content .gettingStartedContainer button.expanded:hover {
@@ -1054,11 +1059,11 @@
 }
 
 .monaco-workbench .part.editor > .content .gettingStartedContainer a:not(.hide-category-button) {
-	color: var(--vscode-textLink-foreground);
+	color: #ff8c00;
 }
 
 .monaco-workbench .part.editor > .content .gettingStartedContainer .button-link {
-	color: var(--vscode-textLink-foreground);
+	color: ff8c00;
 	text-decoration: var(--text-link-decoration);
 }
 
@@ -1112,7 +1117,7 @@
 }
 
 .monaco-workbench .part.editor > .content .gettingStartedContainer .gettingStartedSlideCategories .progress-bar-inner {
-	background-color: var(--vscode-welcomePage-progress-foreground);
+	background-color: #ff8c00;
 }
 
 .monaco-workbench .part.editor > .content .gettingStartedContainer .gettingStartedSlide .getting-started-category .new-badge {

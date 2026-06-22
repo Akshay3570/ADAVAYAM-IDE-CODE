@@ -22,14 +22,32 @@ export const sashHoverBorder = registerColor('sash.hoverBorder',
 
 // ----- badge
 
-export const badgeBackground = registerColor('badge.background',
-	{ dark: '#4D4D4D', light: '#C4C4C4', hcDark: Color.black, hcLight: '#0F4A85' },
-	nls.localize('badgeBackground', "Badge background color. Badges are small information labels, e.g. for search results count."));
-
-export const badgeForeground = registerColor('badge.foreground',
-	{ dark: Color.white, light: '#333', hcDark: Color.white, hcLight: Color.white },
-	nls.localize('badgeForeground', "Badge foreground color. Badges are small information labels, e.g. for search results count."));
-
+export const badgeBackground = registerColor(
+    'badge.background',
+    {
+        dark: '#FF7A00',
+        light: '#FF7A00',
+        hcDark: '#FF7A00',
+        hcLight: '#FF7A00'
+    },
+    nls.localize(
+        'badgeBackground',
+        "Badge background color."
+    )
+);
+export const badgeForeground = registerColor(
+    'badge.foreground',
+    {
+        dark: '#000000',
+        light: '#000000',
+        hcDark: '#000000',
+        hcLight: '#000000'
+    },
+    nls.localize(
+        'badgeForeground',
+        "Badge foreground color."
+    )
+);
 export const activityWarningBadgeForeground = registerColor('activityWarningBadge.foreground',
 	{ dark: Color.white, light: Color.white, hcDark: Color.white, hcLight: Color.white },
 	nls.localize('activityWarningBadge.foreground', 'Foreground color of the warning activity badge'));
@@ -72,10 +90,19 @@ export const scrollbarBackground = registerColor('scrollbar.background',
 
 // ----- progress bar
 
-export const progressBarBackground = registerColor('progressBar.background',
-	{ dark: Color.fromHex('#0E70C0'), light: Color.fromHex('#0E70C0'), hcDark: contrastBorder, hcLight: contrastBorder },
-	nls.localize('progressBarBackground', "Background color of the progress bar that can show for long running operations."));
-
+export const progressBarBackground = registerColor(
+    'progressBar.background',
+    {
+        dark: Color.fromHex('#FF7A00'),
+        light: Color.fromHex('#FF7A00'),
+        hcDark: Color.fromHex('#FF7A00'),
+        hcLight: Color.fromHex('#FF7A00')
+    },
+    nls.localize(
+        'progressBarBackground',
+        "Background color of the progress bar that can show for long running operations."
+    )
+);
 // ----- chart
 
 export const chartLine = registerColor('chart.line',

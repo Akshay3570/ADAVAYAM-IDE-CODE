@@ -20,6 +20,7 @@ import { GettingStartedEditorOptions, GettingStartedInput } from './gettingStart
 import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
 import { ConfigurationScope, Extensions as ConfigurationExtensions, IConfigurationRegistry } from '../../../../platform/configuration/common/configurationRegistry.js';
 import { IConfigurationService } from '../../../../platform/configuration/common/configuration.js';
+import { AdvayamHomeInput } from '../../advayam/browser/advayamHomeInput.js';
 import { workbenchConfigurationNodeBase } from '../../../common/configuration.js';
 import { CommandsRegistry, ICommandService } from '../../../../platform/commands/common/commands.js';
 import { IQuickInputService, IQuickPickItem } from '../../../../platform/quickinput/common/quickInput.js';
@@ -105,7 +106,7 @@ registerAction2(class extends Action2 {
 
 			} else {
 				editorService.openEditor({
-					resource: GettingStartedInput.RESOURCE,
+					resource: AdvayamHomeInput.RESOURCE,
 					options: { preserveFocus: toSide ?? false, inactive }
 				}, toSide ? SIDE_GROUP : undefined);
 			}

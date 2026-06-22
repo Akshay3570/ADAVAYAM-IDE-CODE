@@ -34,10 +34,15 @@ export const iconForeground = registerColor('icon.foreground',
 	{ dark: '#C5C5C5', light: '#424242', hcDark: '#FFFFFF', hcLight: '#292929' },
 	nls.localize('iconForeground', "The default color for icons in the workbench."));
 
-export const focusBorder = registerColor('focusBorder',
-	{ dark: '#007FD4', light: '#0090F1', hcDark: '#F38518', hcLight: '#006BBD' },
-	nls.localize('focusBorder', "Overall border color for focused elements. This color is only used if not overridden by a component."));
-
+	export const focusBorder = registerColor('focusBorder',
+		{
+			dark: '#FF7A00',
+			light: '#FF7A00',
+			hcDark: '#FF7A00',
+			hcLight: '#FF7A00'
+		},
+		nls.localize('focusBorder', "Overall border color for focused elements.")
+	);
 export const contrastBorder = registerColor('contrastBorder',
 	{ light: null, dark: null, hcDark: '#6FC3DF', hcLight: '#0F4A85' },
 	nls.localize('contrastBorder', "An extra border around elements to separate them from others for greater contrast."));
@@ -53,14 +58,27 @@ export const selectionBackground = registerColor('selection.background',
 
 // ------ text link
 
-export const textLinkForeground = registerColor('textLink.foreground',
-	{ light: '#006AB1', dark: '#3794FF', hcDark: '#21A6FF', hcLight: '#0F4A85' },
-	nls.localize('textLinkForeground', "Foreground color for links in text."));
+export const textLinkForeground = registerColor(
+    'textLink.foreground',
+    {
+        light: '#FF7A00',
+        dark: '#FF7A00',
+        hcDark: '#FF7A00',
+        hcLight: '#FF7A00'
+    },
+    nls.localize('textLinkForeground', "Foreground color for links in text.")
+);
 
-export const textLinkActiveForeground = registerColor('textLink.activeForeground',
-	{ light: '#006AB1', dark: '#3794FF', hcDark: '#21A6FF', hcLight: '#0F4A85' },
-	nls.localize('textLinkActiveForeground', "Foreground color for links in text when clicked on and on mouse hover."));
-
+export const textLinkActiveForeground = registerColor(
+    'textLink.activeForeground',
+    {
+        light: '#FFA64D',
+        dark: '#FFA64D',
+        hcDark: '#FFA64D',
+        hcLight: '#FFA64D'
+    },
+    nls.localize('textLinkActiveForeground', "Foreground color for links in text when clicked on and on mouse hover.")
+);
 export const textSeparatorForeground = registerColor('textSeparator.foreground',
 	{ light: '#0000002e', dark: '#ffffff2e', hcDark: Color.black, hcLight: '#292929' },
 	nls.localize('textSeparatorForeground', "Color for text separators."));

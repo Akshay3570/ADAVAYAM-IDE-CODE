@@ -1,8 +1,8 @@
 {
-	"nameShort": "Code - OSS",
-	"nameLong": "Code - OSS",
-	"applicationName": "code-oss",
-	"dataFolderName": ".vscode-oss",
+	"nameShort": "Advayam",
+	"nameLong": "Advayam IDE",
+	"applicationName": "advayam",
+	"dataFolderName": ".advayam",
 	"sharedDataFolderName": ".vscode-oss-shared",
 	"win32MutexName": "vscodeoss",
 	"licenseName": "MIT",
@@ -158,8 +158,8 @@
 	},
 	"onboardingKeymaps": [
 		{
-			"id": "vscode",
-			"label": "VS Code",
+			"id": "advayam",
+			"label": "Advayam",
 			"description": "Default keyboard mapping"
 		},
 		{

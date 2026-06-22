@@ -1,0 +1,664 @@
+/*---------------------------------------------------------------------------------------------
+ *  Advayam Workbench Stylesheet
+ *--------------------------------------------------------------------------------------------*/
+
+/* 1. Global Workbench overrides */
+.monaco-workbench.vs-dark,
+.monaco-workbench.hc-black {
+    --vscode-activityBar-background: #0d0d0d !important;
+    --vscode-activityBar-activeBorder: #ff7a00 !important;
+    --vscode-activityBar-foreground: #ff7a00 !important;
+    --vscode-activityBar-inactiveForeground: #666666 !important;
+    --vscode-sideBar-background: #0f0f0f !important;
+    --vscode-sideBar-border: rgba(255, 122, 0, 0.1) !important;
+    --vscode-sideBarSectionHeader-background: #121212 !important;
+    --vscode-sideBarSectionHeader-foreground: #ff7a00 !important;
+    --vscode-editor-background: #0b0b0b !important;
+    --vscode-panel-background: #0d0d0d !important;
+    --vscode-panel-border: rgba(255, 122, 0, 0.1) !important;
+    --vscode-statusBar-background: #0a0a0a !important;
+    --vscode-statusBar-border: rgba(255, 122, 0, 0.15) !important;
+    --vscode-titleBar-activeBackground: #0a0a0a !important;
+    --vscode-titleBar-activeForeground: #f5f5f5 !important;
+    --vscode-titleBar-border: rgba(255, 122, 0, 0.15) !important;
+    --vscode-tab-activeBackground: #0b0b0b !important;
+    --vscode-tab-activeBorderTop: #ff7a00 !important;
+}
+
+.monaco-workbench.vs,
+.monaco-workbench.hc-light {
+    --vscode-activityBar-background: #f3f3f3 !important;
+    --vscode-activityBar-activeBorder: #ff7a00 !important;
+    --vscode-activityBar-foreground: #ff7a00 !important;
+    --vscode-activityBar-inactiveForeground: #888888 !important;
+    --vscode-sideBar-background: #f8f8f8 !important;
+    --vscode-sideBar-border: rgba(255, 122, 0, 0.15) !important;
+    --vscode-sideBarSectionHeader-background: #eeeeee !important;
+    --vscode-sideBarSectionHeader-foreground: #ff7a00 !important;
+    --vscode-editor-background: #ffffff !important;
+    --vscode-panel-background: #f3f3f3 !important;
+    --vscode-panel-border: rgba(255, 122, 0, 0.15) !important;
+    --vscode-statusBar-background: #f3f3f3 !important;
+    --vscode-statusBar-border: rgba(255, 122, 0, 0.2) !important;
+    --vscode-titleBar-activeBackground: #f3f3f3 !important;
+    --vscode-titleBar-activeForeground: #333333 !important;
+    --vscode-titleBar-border: rgba(255, 122, 0, 0.2) !important;
+    --vscode-tab-activeBackground: #ffffff !important;
+    --vscode-tab-activeBorderTop: #ff7a00 !important;
+}
+
+/* 2. Custom Title Bar Styles */
+.advayam-titlebar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+}
+
+.advayam-titlebar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.advayam-logo {
+    width: 18px;
+    height: 18px;
+    background-image: url('../../media/Advayam_BW.svg'); /* fallback */
+    background-size: contain;
+    background-repeat: no-repeat;
+    filter: invert(53%) sepia(91%) saturate(2878%) hue-rotate(13deg) brightness(101%) contrast(101%); /* Make it orange */
+}
+
+.advayam-logo-text {
+    font-size: 13px;
+    font-weight: 800;
+    color: #ff7a00;
+    letter-spacing: 1px;
+}
+
+.advayam-titlebar-center {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.advayam-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #181818;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 4px 10px;
+    color: #cccccc;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.advayam-dropdown:hover {
+    border-color: rgba(255, 122, 0, 0.4);
+    color: #ffffff;
+}
+
+.advayam-dropdown-arrow {
+    font-size: 8px;
+    opacity: 0.7;
+}
+
+.advayam-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #4cd964;
+    display: inline-block;
+    box-shadow: 0 0 6px #4cd964;
+}
+
+.advayam-actions-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.advayam-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.advayam-btn-icon {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    /* Convert black icon to #ff7a00 by default (for outline buttons) */
+    filter: invert(53%) sepia(99%) saturate(4152%) hue-rotate(15deg) brightness(102%) contrast(105%);
+}
+
+.advayam-btn-solid {
+    background-color: #ff7a00;
+    color: #000000;
+    border: 1px solid #ff7a00;
+}
+
+.advayam-btn-solid:hover {
+    background-color: #ffa64d;
+    border-color: #ffa64d;
+}
+
+.advayam-btn-solid:active {
+    background-color: #cc6200 !important;
+    border-color: #cc6200 !important;
+}
+
+/* For solid buttons, icon should be black (source is already black, so filter none) */
+.advayam-btn-solid .advayam-btn-icon {
+    filter: none;
+}
+
+.advayam-btn-outline {
+    background-color: transparent;
+    color: #ff7a00;
+    border: 1px solid rgba(255, 122, 0, 0.4);
+}
+
+.advayam-btn-outline:hover {
+    border-color: #ff7a00;
+    background-color: rgba(255, 122, 0, 0.05);
+}
+
+/* Outline buttons turn solid orange when clicked/active */
+.advayam-btn-outline:active {
+    background-color: #ff7a00 !important;
+    color: #000000 !important;
+    border-color: #ff7a00 !important;
+}
+
+/* When outline buttons are active/clicked, the icon turns black */
+.advayam-btn-outline:active .advayam-btn-icon {
+    filter: none;
+}
+
+/* 3. Activity Bar Customization */
+.monaco-workbench .part.activitybar {
+    width: 68px !important;
+}
+
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-item {
+    height: 60px !important;
+    width: 68px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-label {
+    height: 24px !important;
+    width: 24px !important;
+    margin: 4px 0 2px 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Label text injected via code or css */
+.monaco-workbench .part.activitybar .action-item::after {
+    font-size: 9px;
+    font-weight: 700;
+    color: #666666;
+    text-transform: uppercase;
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+}
+
+.monaco-workbench .part.activitybar .action-item.active::after {
+    color: #ff7a00;
+}
+
+.monaco-workbench .part.activitybar .action-item[title*="Board"]::after { content: "Board"; }
+.monaco-workbench .part.activitybar .action-item[title*="Devices"]::after { content: "Devices"; }
+.monaco-workbench .part.activitybar .action-item[title*="Explorer"]::after { content: "Explorer"; }
+.monaco-workbench .part.activitybar .action-item[title*="Libraries"]::after { content: "Libraries"; }
+.monaco-workbench .part.activitybar .action-item[title*="Debug"]::after { content: "Debug"; }
+.monaco-workbench .part.activitybar .action-item[title*="Terminal"]::after { content: "Terminal"; }
+.monaco-workbench .part.activitybar .action-item[title*="Settings"]::after { content: "Settings"; }
+
+.monaco-workbench .part.activitybar .action-item.active {
+    background-color: rgba(255, 122, 0, 0.05) !important;
+}
+
+/* Branded Activity Bar Footer */
+.advayam-activitybar-footer {
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 8px;
+    color: rgba(255, 255, 255, 0.25);
+    font-family: monospace;
+    pointer-events: none;
+}
+
+/* 4. Custom Board Manager View styles */
+.board-manager-pane {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #0f0f0f;
+    box-sizing: border-box;
+    padding: 16px;
+    gap: 20px;
+}
+
+.board-manager-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.board-manager-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #888888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.board-manager-card-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.board-manager-card {
+    background-color: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.board-manager-card-img {
+    width: 36px;
+    height: 36px;
+    background-color: #1a1a1a;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 122, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.board-manager-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.board-manager-card-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #e5e5e5;
+}
+
+.board-manager-card-desc {
+    font-size: 10px;
+    color: #666666;
+}
+
+.board-manager-card-badge {
+    background-color: rgba(76, 217, 100, 0.1);
+    color: #4cd964;
+    border: 1px solid rgba(76, 217, 100, 0.2);
+    font-size: 8px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    align-self: flex-start;
+    margin-top: 4px;
+    text-transform: uppercase;
+}
+
+.board-manager-search {
+    background-color: #181818;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 6px 10px;
+    color: #f5f5f5;
+    font-size: 11px;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.board-manager-search:focus {
+    border-color: #ff7a00;
+}
+
+.board-manager-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.board-manager-item {
+    background-color: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 11px;
+    color: #cccccc;
+    transition: all 0.2s;
+}
+
+.board-manager-item:hover {
+    border-color: rgba(255, 122, 0, 0.3);
+    color: #f5f5f5;
+}
+
+.board-manager-item.selected {
+    border-color: #ff7a00;
+    color: #ff7a00;
+    background-color: rgba(255, 122, 0, 0.02);
+}
+
+.board-manager-item-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #444444;
+}
+
+.board-manager-item.selected .board-manager-item-dot {
+    background-color: #4cd964;
+    box-shadow: 0 0 6px #4cd964;
+}
+
+.board-manager-add-btn {
+    background-color: transparent;
+    border: 1px dashed rgba(255, 122, 0, 0.4);
+    border-radius: 8px;
+    color: #ff7a00;
+    padding: 10px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.board-manager-add-btn:hover {
+    border-style: solid;
+    border-color: #ff7a00;
+    background-color: rgba(255, 122, 0, 0.05);
+}
+
+/* 5. Custom Auxiliary (Right) Sidebar views */
+.project-info-pane {
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    gap: 8px;
+    font-size: 11px;
+}
+
+.project-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 8px;
+}
+
+.project-info-label {
+    color: #666666;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.project-info-val {
+    color: #cccccc;
+    font-weight: 600;
+}
+
+.project-info-val-build {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.quick-actions-pane {
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    gap: 8px;
+}
+
+.quick-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+    color: #cccccc;
+    padding: 8px 12px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.quick-action-btn:hover {
+    border-color: #ff7a00;
+    color: #ff7a00;
+}
+
+.recent-projects-pane {
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    gap: 10px;
+}
+
+.recent-project-link {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    cursor: pointer;
+}
+
+.recent-project-link-name {
+    font-size: 11px;
+    color: #cccccc;
+    font-weight: 600;
+}
+
+.recent-project-link:hover .recent-project-link-name {
+    color: #ff7a00;
+}
+
+.recent-project-link-path {
+    font-size: 9px;
+    color: #555555;
+}
+
+/* 6. Custom Output status banner styles */
+.advayam-status-badge {
+    background-color: rgba(76, 217, 100, 0.1);
+    color: #4cd964;
+    border: 1px solid rgba(76, 217, 100, 0.2);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* 7. Light Theme Compatibility Overrides */
+.vs .advayam-dropdown, .hc-light .advayam-dropdown {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    color: #333333;
+}
+.vs .advayam-dropdown:hover, .hc-light .advayam-dropdown:hover {
+    border-color: rgba(255, 122, 0, 0.6);
+    color: #000000;
+}
+.vs .advayam-activitybar-footer, .hc-light .advayam-activitybar-footer {
+    color: rgba(0, 0, 0, 0.35);
+}
+.vs .board-manager-pane, .hc-light .board-manager-pane {
+    background-color: #f8f8f8;
+}
+.vs .board-manager-card, .hc-light .board-manager-card {
+    background-color: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+.vs .board-manager-card-img, .hc-light .board-manager-card-img {
+    background-color: #f0f0f0;
+}
+.vs .board-manager-card-name, .hc-light .board-manager-card-name {
+    color: #333333;
+}
+.vs .board-manager-search, .hc-light .board-manager-search {
+    background-color: #ffffff;
+    border-color: rgba(0, 0, 0, 0.12);
+    color: #333333;
+}
+.vs .board-manager-item, .hc-light .board-manager-item {
+    background-color: #ffffff;
+    border-color: rgba(0, 0, 0, 0.06);
+    color: #333333;
+}
+.vs .board-manager-item:hover, .hc-light .board-manager-item:hover {
+    border-color: rgba(255, 122, 0, 0.4);
+    color: #000000;
+}
+.vs .board-manager-item-dot, .hc-light .board-manager-item-dot {
+    background-color: #cccccc;
+}
+.vs .project-info-val, .hc-light .project-info-val {
+    color: #333333;
+}
+.vs .quick-action-btn, .hc-light .quick-action-btn {
+    background-color: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+    color: #333333;
+}
+.vs .quick-action-btn:hover, .hc-light .quick-action-btn:hover {
+    border-color: #ff7a00;
+    color: #ff7a00;
+}
+.vs .recent-project-link-name, .hc-light .recent-project-link-name {
+    color: #333333;
+}
+.vs .recent-project-link-path, .hc-light .recent-project-link-path {
+    color: #777777;
+}
+
+/* 8. Board Details View Styles */
+.board-details-pane {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #0f0f0f;
+    box-sizing: border-box;
+    padding: 16px;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+.board-details-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.board-details-sub-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #888888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.board-details-specs-list,
+.board-details-settings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.board-details-spec-item,
+.board-details-setting-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+}
+
+.board-details-spec-label,
+.board-details-setting-label {
+    color: #666666;
+}
+
+.board-details-spec-val,
+.board-details-setting-val {
+    color: #cccccc;
+    font-weight: 600;
+    text-align: right;
+}
+
+.board-details-pinmap-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 8px;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+/* Light Theme Compatibility for Board Details */
+.vs .board-details-pane,
+.hc-light .board-details-pane {
+    background-color: #f8f8f8;
+}
+
+.vs .board-details-pinmap-container,
+.hc-light .board-details-pinmap-container {
+    background-color: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+.vs .board-details-spec-val,
+.hc-light .board-details-spec-val,
+.vs .board-details-setting-val,
+.hc-light .board-details-setting-val {
+    color: #333333;
+}
+

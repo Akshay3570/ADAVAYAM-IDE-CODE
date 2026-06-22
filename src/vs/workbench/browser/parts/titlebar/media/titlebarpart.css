@@ -499,3 +499,134 @@
 	border-radius: 16px;
 	text-align: center;
 }
+
+/* Custom Advayam Titlebar Layout */
+.monaco-workbench .part.titlebar > .titlebar-container .advayam-titlebar-container {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	height: 100%;
+	padding: 0 16px;
+	box-sizing: border-box;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container .advayam-titlebar-left {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	z-index: 10;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container .advayam-logo {
+	width: 18px;
+	height: 18px;
+	background-image: url('../../../../browser/parts/editor/media/Advayam_BW.svg');
+	background-size: contain;
+	background-repeat: no-repeat;
+	filter: invert(53%) sepia(91%) saturate(2878%) hue-rotate(13deg) brightness(101%) contrast(101%);
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container .advayam-logo-text {
+	font-size: 12px;
+	font-weight: 800;
+	color: #ff7a00;
+	letter-spacing: 1px;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container .advayam-titlebar-center {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	z-index: 10;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container .advayam-dropdown {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	background: #181818;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 6px;
+	padding: 4px 10px;
+	color: #cccccc;
+	font-size: 11px;
+	cursor: pointer;
+	transition: all 0.2s;
+	-webkit-app-region: no-drag;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container .advayam-dropdown:hover {
+	border-color: rgba(255, 122, 0, 0.4);
+	color: #ffffff;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container .advayam-dropdown-arrow {
+	font-size: 8px;
+	opacity: 0.7;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container .advayam-status-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background-color: #4cd964;
+	display: inline-block;
+	box-shadow: 0 0 6px #4cd964;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container .advayam-actions-container {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container .advayam-btn {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 11px;
+	font-weight: 700;
+	padding: 4px 12px;
+	border-radius: 6px;
+	cursor: pointer;
+	text-transform: uppercase;
+	transition: all 0.2s;
+	-webkit-app-region: no-drag;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container .advayam-btn-solid {
+	background-color: #ff7a00;
+	color: #000000;
+	border: 1px solid #ff7a00;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container .advayam-btn-solid:hover {
+	background-color: #ffa64d;
+	border-color: #ffa64d;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container .advayam-btn-outline {
+	background-color: transparent;
+	color: #ff7a00;
+	border: 1px solid rgba(255, 122, 0, 0.4);
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container .advayam-btn-outline:hover {
+	border-color: #ff7a00;
+	background-color: rgba(255, 122, 0, 0.05);
+}
+
+/* Light Theme Compatibility Overrides */
+.monaco-workbench.vs .part.titlebar > .titlebar-container .advayam-dropdown,
+.monaco-workbench.hc-light .part.titlebar > .titlebar-container .advayam-dropdown {
+	background: #ffffff;
+	border: 1px solid rgba(0, 0, 0, 0.12);
+	color: #333333;
+}
+
+.monaco-workbench.vs .part.titlebar > .titlebar-container .advayam-dropdown:hover,
+.monaco-workbench.hc-light .part.titlebar > .titlebar-container .advayam-dropdown:hover {
+	border-color: rgba(255, 122, 0, 0.6);
+	color: #000000;
+}
