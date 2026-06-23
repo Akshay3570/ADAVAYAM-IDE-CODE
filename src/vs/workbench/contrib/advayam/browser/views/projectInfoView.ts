@@ -24,6 +24,8 @@ import { INotificationService } from '../../../../../platform/notification/commo
 import { URI } from '../../../../../base/common/uri.js';
 import { VSBuffer } from '../../../../../base/common/buffer.js';
 import { append, $ } from '../../../../../base/browser/dom.js';
+import { createPlatformIOIni } from '../advayamBoards.js';
+import { AdvayamBuildStatus, advayamBuildStatusStore } from '../advayamBuildStatus.js';
 
 // 1. Project Info View Pane
 export class ProjectInfoView extends ViewPane {
@@ -53,6 +55,7 @@ export class ProjectInfoView extends ViewPane {
 
         this._register(this.workspaceContextService.onDidChangeWorkspaceFolders(() => this.updateUI()));
         this._register(this.workspaceContextService.onDidChangeWorkbenchState(() => this.updateUI()));
+        this._register(advayamBuildStatusStore.onDidChangeStatus(() => this.updateUI()));
     }
 
     protected override renderBody(container: HTMLElement): void {
@@ -104,13 +107,33 @@ export class ProjectInfoView extends ViewPane {
             this.projectLocEl.innerText = path;
             this.projectLocEl.title = path;
             this.projectFrameworkEl.innerText = 'Arduino';
-            this.projectBuildEl.innerHTML = '<span>Today, 10:45 AM</span> <span style="color: #4cd964">✔</span>';
+            this.renderBuildStatus(advayamBuildStatusStore.getStatus(), folder.uri);
         } else {
             this.projectNameEl.innerText = 'No Open Project';
             this.projectLocEl.innerText = 'N/A';
             this.projectFrameworkEl.innerText = 'N/A';
             this.projectBuildEl.innerText = 'N/A';
         }
+    }
+
+    private renderBuildStatus(status: AdvayamBuildStatus, workspaceUri: URI): void {
+        const appliesToWorkspace = !status.workspaceUri || status.workspaceUri.toString() === workspaceUri.toString();
+        this.projectBuildEl.style.color = '';
+        this.projectBuildEl.title = '';
+
+        if (!appliesToWorkspace || status.state === 'idle') {
+            this.projectBuildEl.innerText = 'Not built yet';
+            return;
+        }
+
+        if (status.state === 'running') {
+            this.projectBuildEl.innerText = 'Running';
+            return;
+        }
+
+        this.projectBuildEl.innerText = status.state === 'success' ? 'Success' : 'Failed';
+        this.projectBuildEl.style.color = status.state === 'success' ? '#4cd964' : '#f14c4c';
+        this.projectBuildEl.title = status.completedAt ? `Last Build: ${status.completedAt.toLocaleString()}` : '';
     }
 }
 
@@ -216,6 +239,9 @@ export class QuickActionsView extends ViewPane {
             const readmeUri = projectFolderUri.with({ path: projectFolderUri.path + '/README.md' });
             await this.fileService.createFile(readmeUri, VSBuffer.fromString(readmeContent));
 
+            const platformioUri = projectFolderUri.with({ path: projectFolderUri.path + '/platformio.ini' });
+            await this.fileService.createFile(platformioUri, VSBuffer.fromString(createPlatformIOIni(board)));
+
             await this.hostService.openWindow([{ folderUri: projectFolderUri }], { forceReuseWindow: true });
         } catch (error) {
             this.notificationService.error(`Failed to create project: ${error}`);
@@ -250,6 +276,8 @@ export class QuickActionsView extends ViewPane {
                     `#include <WiFi.h>\n\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.mode(WIFI_STA);\n  WiFi.disconnect();\n}\n\nvoid loop() {\n  int n = WiFi.scanNetworks();\n  Serial.println("Scan done");\n  delay(5000);\n}\n`;
                 
                 await this.fileService.createFile(srcFolderUri.with({ path: srcFolderUri.path + '/main.cpp' }), VSBuffer.fromString(mainCppContent));
+                const board = this.configurationService.getValue<string>('advayam.board') || 'ESP32';
+                await this.fileService.createFile(projectFolderUri.with({ path: projectFolderUri.path + '/platformio.ini' }), VSBuffer.fromString(createPlatformIOIni(board)));
                 await this.hostService.openWindow([{ folderUri: projectFolderUri }], { forceReuseWindow: true });
             } catch (error) {
                 this.notificationService.error(`Failed to save example: ${error}`);

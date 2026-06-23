@@ -646,6 +646,18 @@
 				"-l",
 				"${workspaceFolder}/.build/electron/Code - OSS.app/Contents/MacOS/Code - OSS"
 			],
+			"windows": {
+				"args": [
+					"-l",
+					"${workspaceFolder}/.build/electron/Code - OSS.exe"
+				]
+			},
+			"linux": {
+				"args": [
+					"-l",
+					"${workspaceFolder}/.build/electron/code-oss"
+				]
+			},
 			"outFiles": [
 				"${cwd}/out/**/*.js"
 			],

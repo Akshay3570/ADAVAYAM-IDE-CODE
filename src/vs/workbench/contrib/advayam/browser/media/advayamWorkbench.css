@@ -67,7 +67,7 @@
 .advayam-logo {
     width: 18px;
     height: 18px;
-    background-image: url('../../media/Advayam_BW.svg'); /* fallback */
+    background-image: url('../../../../browser/parts/editor/media/Advayam_BW.svg'); /* fallback */
     background-size: contain;
     background-repeat: no-repeat;
     filter: invert(53%) sepia(91%) saturate(2878%) hue-rotate(13deg) brightness(101%) contrast(101%); /* Make it orange */
@@ -128,15 +128,30 @@
 .advayam-btn {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 0px;
     font-size: 11px;
     font-weight: 700;
-    padding: 4px 12px;
+    padding: 4px 8px;
     border-radius: 6px;
     cursor: pointer;
     text-transform: uppercase;
     transition: all 0.2s;
     user-select: none;
+}
+
+.advayam-btn .advayam-btn-text {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-width 0.25s ease, opacity 0.2s ease, margin 0.25s ease;
+    white-space: nowrap;
+    margin-left: 0;
+}
+
+.advayam-btn:hover .advayam-btn-text {
+    max-width: 80px;
+    opacity: 1;
+    margin-left: 6px;
 }
 
 .advayam-btn-icon {

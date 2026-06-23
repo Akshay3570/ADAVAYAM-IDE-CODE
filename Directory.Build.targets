@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <!-- Override Spectre Mitigation to false to bypass validation check -->
+    <SpectreMitigation>false</SpectreMitigation>
+  </PropertyGroup>
+
+  <!-- Override LibraryPath for x64 -->
+  <PropertyGroup Condition="'$(LibrariesArchitecture)' == 'x64' or '$(Platform)' == 'x64' or '$(PlatformShortName)' == 'x64'">
+    <LibraryPath>$(VCToolsInstallDir)lib\x64;$(WindowsSDK_LibraryPath_x64);$(UniversalCRT_LibraryPath_x64);$(NetFXKitsDir)Lib\um\x64</LibraryPath>
+  </PropertyGroup>
+
+  <!-- Override LibraryPath for x86 -->
+  <PropertyGroup Condition="'$(LibrariesArchitecture)' == 'x86' or '$(Platform)' == 'x86' or '$(Platform)' == 'Win32' or '$(PlatformShortName)' == 'x86'">
+    <LibraryPath>$(VCToolsInstallDir)lib\x86;$(WindowsSDK_LibraryPath_x86);$(UniversalCRT_LibraryPath_x86);$(NetFXKitsDir)Lib\um\x86</LibraryPath>
+  </PropertyGroup>
+
+  <!-- Override LibraryPath for ARM64 -->
+  <PropertyGroup Condition="'$(LibrariesArchitecture)' == 'ARM64' or '$(Platform)' == 'ARM64' or '$(PlatformShortName)' == 'ARM64'">
+    <LibraryPath>$(VCToolsInstallDir)lib\ARM64;$(WindowsSDK_LibraryPath_ARM64);$(UniversalCRT_LibraryPath_ARM64);$(NetFXKitsDir)Lib\um\arm64</LibraryPath>
+  </PropertyGroup>
+</Project>

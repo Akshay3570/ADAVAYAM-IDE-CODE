@@ -473,6 +473,16 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 		if (isAdvayam) {
 			this.renderAdvayamTitlebar();
 
+			// Menubar: install a custom menu bar depending on configuration
+			if (
+				!this.isAuxiliary &&
+				!hasNativeMenu(this.configurationService, this.titleBarStyle) &&
+				(!isMacintosh || isWeb) &&
+				this.currentMenubarVisibility !== 'compact'
+			) {
+				this.installMenubar();
+			}
+
 			// Still create rightContent so global toolbar is registered (settings & accounts)
 			this.rightContent = append(this.rootContainer, $('.titlebar-right'));
 			if (hasCustomTitlebar(this.configurationService, this.titleBarStyle)) {
@@ -978,8 +988,6 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 		// Left Content: Logo + Brand
 		this.leftContent = append(container, $('.advayam-titlebar-left'));
 		append(this.leftContent, $('.advayam-logo'));
-		const logoText = append(this.leftContent, $('.advayam-logo-text'));
-		logoText.innerText = 'ADVAYAM IDE';
 
 		// Center Content: Selector dropdowns + Buttons
 		this.centerContent = append(container, $('.advayam-titlebar-center'));
@@ -1047,31 +1055,35 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 			}
 		});
 
+
 		// Actions Container
 		const actionsContainer = append(this.centerContent, $('.advayam-actions-container'));
 		
 		const buildBtn = append(actionsContainer, $('.advayam-btn.advayam-btn-solid'));
+		buildBtn.title = 'Build';
 		const buildIcon = append(buildBtn, $('img.advayam-btn-icon')) as HTMLImageElement;
 		buildIcon.src = FileAccess.asBrowserUri('vs/workbench/contrib/advayam/browser/media/build.png').toString(true);
-		const buildText = append(buildBtn, $('span'));
+		const buildText = append(buildBtn, $('span.advayam-btn-text'));
 		buildText.innerText = 'Build';
 		buildBtn.addEventListener('click', () => {
 			console.log('Build clicked');
 		});
 
 		const uploadBtn = append(actionsContainer, $('.advayam-btn.advayam-btn-outline'));
+		uploadBtn.title = 'Upload';
 		const uploadIcon = append(uploadBtn, $('img.advayam-btn-icon')) as HTMLImageElement;
 		uploadIcon.src = FileAccess.asBrowserUri('vs/workbench/contrib/advayam/browser/media/upload.png').toString(true);
-		const uploadText = append(uploadBtn, $('span'));
+		const uploadText = append(uploadBtn, $('span.advayam-btn-text'));
 		uploadText.innerText = 'Upload';
 		uploadBtn.addEventListener('click', () => {
 			console.log('Upload clicked');
 		});
 
 		const monitorBtn = append(actionsContainer, $('.advayam-btn.advayam-btn-outline'));
+		monitorBtn.title = 'Monitor';
 		const monitorIcon = append(monitorBtn, $('img.advayam-btn-icon')) as HTMLImageElement;
 		monitorIcon.src = FileAccess.asBrowserUri('vs/workbench/contrib/advayam/browser/media/computer.png').toString(true);
-		const monitorText = append(monitorBtn, $('span'));
+		const monitorText = append(monitorBtn, $('span.advayam-btn-text'));
 		monitorText.innerText = 'Monitor';
 		monitorBtn.addEventListener('click', () => {
 			console.log('Monitor clicked');

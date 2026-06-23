@@ -20,6 +20,7 @@ import { INotificationService } from '../../../../platform/notification/common/n
 import { IWorkspaceContextService } from '../../../../platform/workspace/common/workspace.js';
 import { URI } from '../../../../base/common/uri.js';
 import { VSBuffer } from '../../../../base/common/buffer.js';
+import { ADVAYAM_BOARDS, createPlatformIOIni } from './advayamBoards.js';
 
 import './media/advayamHome.css';
 
@@ -85,10 +86,10 @@ export class AdvayamHomeEditor extends EditorPane {
 		actionsGrid.classList.add('advayam-actions-grid');
 
 		const actions = [
-			{ id: 'newProject', icon: '➕', text: '[ New Project ]' },
-			{ id: 'openExample', icon: '📁', text: '[ Open Example ]' },
-			{ id: 'documentation', icon: '📖', text: '[ Documentation ]' },
-			{ id: 'community', icon: '💬', text: '[ Community ]' }
+			{ id: 'newProject', iconClass: 'icon-new-project', text: '[ New Project ]' },
+			{ id: 'openExample', iconClass: 'icon-open-example', text: '[ Open Example ]' },
+			{ id: 'documentation', iconClass: 'icon-documentation', text: '[ Documentation ]' },
+			{ id: 'community', iconClass: 'icon-community', text: '[ Community ]' }
 		];
 
 		for (const act of actions) {
@@ -97,8 +98,7 @@ export class AdvayamHomeEditor extends EditorPane {
 			card.id = act.id;
 
 			const iconEl = document.createElement('div');
-			iconEl.classList.add('advayam-action-icon');
-			iconEl.innerText = act.icon;
+			iconEl.classList.add('advayam-action-icon', act.iconClass);
 
 			const textEl = document.createElement('div');
 			textEl.innerText = act.text;
@@ -163,12 +163,7 @@ export class AdvayamHomeEditor extends EditorPane {
 	private async createNewProject(): Promise<void> {
 		let board = this.configurationService.getValue<string>('advayam.board');
 		if (!board) {
-			const boards = [
-				{ label: 'ESP32', description: 'WiFi + Bluetooth' },
-				{ label: 'ESP32-S3', description: 'WiFi + Bluetooth + USB' },
-				{ label: 'RP2040', description: 'Dual-Core Cortex-M0+' },
-				{ label: 'STM32H563', description: 'ARM Cortex-M33' }
-			];
+			const boards = ADVAYAM_BOARDS.map(board => ({ label: board.id, description: board.description }));
 			const selected = await this.quickInputService.pick(boards, { placeHolder: 'Select a target board for the project' });
 			if (!selected) {
 				return;
@@ -272,6 +267,9 @@ int main(void) {
 			// Create main.cpp
 			const mainCppUri = srcFolderUri.with({ path: srcFolderUri.path + '/main.cpp' });
 			await this.fileService.createFile(mainCppUri, VSBuffer.fromString(mainCppContent));
+
+			const platformioUri = projectFolderUri.with({ path: projectFolderUri.path + '/platformio.ini' });
+			await this.fileService.createFile(platformioUri, VSBuffer.fromString(createPlatformIOIni(board)));
 
 			// Create README.md
 			const readmeUri = projectFolderUri.with({ path: projectFolderUri.path + '/README.md' });
@@ -400,6 +398,10 @@ void loop() {
 			// Create files
 			const mainCppUri = srcFolderUri.with({ path: srcFolderUri.path + '/main.cpp' });
 			await this.fileService.createFile(mainCppUri, VSBuffer.fromString(mainContent));
+
+			const board = this.configurationService.getValue<string>('advayam.board') || 'ESP32';
+			const platformioUri = projectFolderUri.with({ path: projectFolderUri.path + '/platformio.ini' });
+			await this.fileService.createFile(platformioUri, VSBuffer.fromString(createPlatformIOIni(board)));
 
 			const readmeUri = projectFolderUri.with({ path: projectFolderUri.path + '/README.md' });
 			const readmeContent = `# ${selectedExample.label} Example

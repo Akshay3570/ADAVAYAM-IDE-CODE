@@ -43,6 +43,14 @@ function code() {
 	export ELECTRON_ENABLE_STACK_DUMPING=1
 	export ELECTRON_ENABLE_LOGGING=1
 
+	# Prevent parent VS Code environment pollution
+	unset VSCODE_IPC_HOOK_CLI
+	unset VSCODE_CLIENT_COMMAND
+	unset VSCODE_IPC_HOOK
+	unset VSCODE_GIT_ASKPASS_NODE
+	unset VSCODE_GIT_ASKPASS_EXTRA_ARGS
+	unset VSCODE_GIT_ASKPASS_MAIN
+
 	DISABLE_TEST_EXTENSION="--disable-extension=vscode.vscode-api-tests"
 	if [[ "$@" == *"--extensionTestsPath"* ]]; then
 		DISABLE_TEST_EXTENSION=""

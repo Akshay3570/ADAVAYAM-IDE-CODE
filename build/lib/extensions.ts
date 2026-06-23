@@ -467,6 +467,14 @@ export function packageCopilotExtensionStream(disableMangle: boolean): Stream {
 		return es.readArray([]);
 	}
 
+	// Delete shims.txt synchronously to avoid race conditions with gulp.src globbing
+	const shimsPath = path.join(extensionPath, 'node_modules', '@github', 'copilot', 'shims.txt');
+	try {
+		fs.rmSync(shimsPath, { force: true });
+	} catch (e) {
+		// ignore
+	}
+
 	const localExtensionsStream = minifyExtensionResources(
 		fromLocal(extensionPath, false, disableMangle)
 			.pipe(rename(p => p.dirname = `extensions/copilot/${p.dirname}`))

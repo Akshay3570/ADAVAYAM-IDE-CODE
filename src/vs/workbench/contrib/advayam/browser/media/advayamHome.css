@@ -167,8 +167,34 @@
 }
 
 .advayam-action-icon {
-    font-size: 20px;
-    color: #ff7a00;
+    width: 28px;
+    height: 28px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: invert(53%) sepia(91%) saturate(2878%) hue-rotate(13deg) brightness(101%) contrast(101%);
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.advayam-action-card:hover .advayam-action-icon {
+    filter: invert(53%) sepia(91%) saturate(2878%) hue-rotate(13deg) brightness(115%) contrast(101%);
+    transform: scale(1.05);
+}
+
+.icon-new-project {
+    background-image: url('./new_project.png');
+}
+
+.icon-open-example {
+    background-image: url('./open_example.svg');
+}
+
+.icon-documentation {
+    background-image: url('./documentation.png');
+}
+
+.icon-community {
+    background-image: url('./community.png');
 }
 
 .advayam-projects-list {

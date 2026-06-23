@@ -26,6 +26,14 @@ set VSCODE_CLI=1
 set ELECTRON_ENABLE_LOGGING=1
 set ELECTRON_ENABLE_STACK_DUMPING=1
 
+:: Prevent parent VS Code environment pollution
+set VSCODE_IPC_HOOK_CLI=
+set VSCODE_CLIENT_COMMAND=
+set VSCODE_IPC_HOOK=
+set VSCODE_GIT_ASKPASS_NODE=
+set VSCODE_GIT_ASKPASS_EXTRA_ARGS=
+set VSCODE_GIT_ASKPASS_MAIN=
+
 set DISABLE_TEST_EXTENSION="--disable-extension=vscode.vscode-api-tests"
 for %%A in (%*) do (
 	if "%%~A"=="--extensionTestsPath" (
