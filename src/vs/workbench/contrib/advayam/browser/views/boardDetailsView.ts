@@ -513,7 +513,7 @@ export class BoardDetailsView extends ViewPane {
             textCol?: string;
         }
 
-        let boardColor = '#ff7a00'; // Brand orange default
+        let boardColor = '#2563EB'; // Brand blue default
         let boardLabel = 'ESP32 DevKit';
         let moduleLabel = 'ESP32-WROOM';
         let leftPins: Pin[] = [
@@ -532,7 +532,7 @@ export class BoardDetailsView extends ViewPane {
         ];
 
         if (boardId === 'ESP32-S3') {
-            boardColor = '#ff7a00';
+            boardColor = '#2563EB';
             boardLabel = 'ESP32-S3 DevKit';
             moduleLabel = 'ESP32-S3-WROOM';
             leftPins = [

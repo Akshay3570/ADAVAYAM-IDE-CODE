@@ -25,10 +25,10 @@ export const sashHoverBorder = registerColor('sash.hoverBorder',
 export const badgeBackground = registerColor(
     'badge.background',
     {
-        dark: '#FF7A00',
-        light: '#FF7A00',
-        hcDark: '#FF7A00',
-        hcLight: '#FF7A00'
+        dark: '#2563EB',
+        light: '#2563EB',
+        hcDark: '#2563EB',
+        hcLight: '#2563EB'
     },
     nls.localize(
         'badgeBackground',
@@ -38,10 +38,10 @@ export const badgeBackground = registerColor(
 export const badgeForeground = registerColor(
     'badge.foreground',
     {
-        dark: '#000000',
-        light: '#000000',
-        hcDark: '#000000',
-        hcLight: '#000000'
+        dark: '#ffffff',
+        light: '#ffffff',
+        hcDark: '#ffffff',
+        hcLight: '#ffffff'
     },
     nls.localize(
         'badgeForeground',
@@ -93,10 +93,10 @@ export const scrollbarBackground = registerColor('scrollbar.background',
 export const progressBarBackground = registerColor(
     'progressBar.background',
     {
-        dark: Color.fromHex('#FF7A00'),
-        light: Color.fromHex('#FF7A00'),
-        hcDark: Color.fromHex('#FF7A00'),
-        hcLight: Color.fromHex('#FF7A00')
+        dark: Color.fromHex('#2563EB'),
+        light: Color.fromHex('#2563EB'),
+        hcDark: Color.fromHex('#2563EB'),
+        hcLight: Color.fromHex('#2563EB')
     },
     nls.localize(
         'progressBarBackground',

@@ -6,45 +6,46 @@
 .monaco-workbench.vs-dark,
 .monaco-workbench.hc-black {
     --vscode-activityBar-background: #0d0d0d !important;
-    --vscode-activityBar-activeBorder: #ff7a00 !important;
-    --vscode-activityBar-foreground: #ff7a00 !important;
+    --vscode-activityBar-activeBorder: #2563EB !important;
+    --vscode-activityBar-foreground: #2563EB !important;
     --vscode-activityBar-inactiveForeground: #666666 !important;
     --vscode-sideBar-background: #0f0f0f !important;
-    --vscode-sideBar-border: rgba(255, 122, 0, 0.1) !important;
+    --vscode-sideBar-border: rgba(37, 99, 235, 0.1) !important;
     --vscode-sideBarSectionHeader-background: #121212 !important;
-    --vscode-sideBarSectionHeader-foreground: #ff7a00 !important;
+    --vscode-sideBarSectionHeader-foreground: #2563EB !important;
     --vscode-editor-background: #0b0b0b !important;
     --vscode-panel-background: #0d0d0d !important;
-    --vscode-panel-border: rgba(255, 122, 0, 0.1) !important;
+    --vscode-panel-border: rgba(37, 99, 235, 0.1) !important;
     --vscode-statusBar-background: #0a0a0a !important;
-    --vscode-statusBar-border: rgba(255, 122, 0, 0.15) !important;
+    --vscode-statusBar-border: rgba(37, 99, 235, 0.15) !important;
     --vscode-titleBar-activeBackground: #0a0a0a !important;
     --vscode-titleBar-activeForeground: #f5f5f5 !important;
-    --vscode-titleBar-border: rgba(255, 122, 0, 0.15) !important;
+    --vscode-titleBar-border: rgba(37, 99, 235, 0.15) !important;
     --vscode-tab-activeBackground: #0b0b0b !important;
-    --vscode-tab-activeBorderTop: #ff7a00 !important;
+    --vscode-tab-activeBorderTop: #2563EB !important;
 }
 
 .monaco-workbench.vs,
 .monaco-workbench.hc-light {
-    --vscode-activityBar-background: #f3f3f3 !important;
-    --vscode-activityBar-activeBorder: #ff7a00 !important;
-    --vscode-activityBar-foreground: #ff7a00 !important;
-    --vscode-activityBar-inactiveForeground: #888888 !important;
-    --vscode-sideBar-background: #f8f8f8 !important;
-    --vscode-sideBar-border: rgba(255, 122, 0, 0.15) !important;
-    --vscode-sideBarSectionHeader-background: #eeeeee !important;
-    --vscode-sideBarSectionHeader-foreground: #ff7a00 !important;
-    --vscode-editor-background: #ffffff !important;
-    --vscode-panel-background: #f3f3f3 !important;
-    --vscode-panel-border: rgba(255, 122, 0, 0.15) !important;
-    --vscode-statusBar-background: #f3f3f3 !important;
-    --vscode-statusBar-border: rgba(255, 122, 0, 0.2) !important;
-    --vscode-titleBar-activeBackground: #f3f3f3 !important;
-    --vscode-titleBar-activeForeground: #333333 !important;
-    --vscode-titleBar-border: rgba(255, 122, 0, 0.2) !important;
-    --vscode-tab-activeBackground: #ffffff !important;
-    --vscode-tab-activeBorderTop: #ff7a00 !important;
+    --vscode-activityBar-background: #e5e7eb !important;
+    --vscode-activityBar-activeBorder: #2563EB !important;
+    --vscode-activityBar-foreground: #2563EB !important;
+    --vscode-activityBar-inactiveForeground: #1A47A8 !important;
+    --vscode-sideBar-background: #e5e7eb !important;
+    --vscode-sideBar-border: rgba(37, 99, 235, 0.15) !important;
+    --vscode-sideBarSectionHeader-background: #d1d5db !important;
+    --vscode-sideBarSectionHeader-foreground: #2563EB !important;
+    --vscode-editor-background: #f8fafc !important;
+    --vscode-panel-background: #e5e7eb !important;
+    --vscode-panel-border: rgba(37, 99, 235, 0.15) !important;
+    --vscode-statusBar-background: #2563EB !important;
+    --vscode-statusBar-foreground: #ffffff !important;
+    --vscode-statusBar-border: rgba(255, 255, 255, 0.2) !important;
+    --vscode-titleBar-activeBackground: #2563EB !important;
+    --vscode-titleBar-activeForeground: #1e1e1e !important;
+    --vscode-titleBar-border: rgba(255, 255, 255, 0.2) !important;
+    --vscode-tab-activeBackground: #f8fafc !important;
+    --vscode-tab-activeBorderTop: #2563EB !important;
 }
 
 /* 2. Custom Title Bar Styles */
@@ -70,13 +71,13 @@
     background-image: url('../../../../browser/parts/editor/media/Advayam_BW.svg'); /* fallback */
     background-size: contain;
     background-repeat: no-repeat;
-    filter: invert(53%) sepia(91%) saturate(2878%) hue-rotate(13deg) brightness(101%) contrast(101%); /* Make it orange */
+    filter: invert(31%) sepia(96%) saturate(3015%) hue-rotate(215deg) brightness(97%) contrast(97%); /* Make it brand blue #2563EB */
 }
 
 .advayam-logo-text {
     font-size: 13px;
     font-weight: 800;
-    color: #ff7a00;
+    color: #001236;
     letter-spacing: 1px;
 }
 
@@ -101,7 +102,7 @@
 }
 
 .advayam-dropdown:hover {
-    border-color: rgba(255, 122, 0, 0.4);
+    border-color: rgba(37, 99, 235, 0.4);
     color: #ffffff;
 }
 
@@ -158,52 +159,52 @@
     width: 14px;
     height: 14px;
     object-fit: contain;
-    /* Convert black icon to #ff7a00 by default (for outline buttons) */
-    filter: invert(53%) sepia(99%) saturate(4152%) hue-rotate(15deg) brightness(102%) contrast(105%);
+    /* Convert black icon to #2563EB by default (for outline buttons) */
+    filter: invert(31%) sepia(96%) saturate(3015%) hue-rotate(215deg) brightness(97%) contrast(97%);
 }
 
 .advayam-btn-solid {
-    background-color: #ff7a00;
-    color: #000000;
-    border: 1px solid #ff7a00;
+    background-color: #2563EB;
+    color: #ffffff;
+    border: 1px solid #2563EB;
 }
 
 .advayam-btn-solid:hover {
-    background-color: #ffa64d;
-    border-color: #ffa64d;
+    background-color: #60A5FA;
+    border-color: #60A5FA;
 }
 
 .advayam-btn-solid:active {
-    background-color: #cc6200 !important;
-    border-color: #cc6200 !important;
+    background-color: #3B82F6 !important;
+    border-color: #3B82F6 !important;
 }
 
-/* For solid buttons, icon should be black (source is already black, so filter none) */
+/* For solid buttons, icon should be white (source is black, so invert(100%) brightness(200%)) */
 .advayam-btn-solid .advayam-btn-icon {
-    filter: none;
+    filter: invert(100%) brightness(200%);
 }
 
 .advayam-btn-outline {
     background-color: transparent;
-    color: #ff7a00;
-    border: 1px solid rgba(255, 122, 0, 0.4);
+    color: #2563EB;
+    border: 1px solid rgba(37, 99, 235, 0.4);
 }
 
 .advayam-btn-outline:hover {
-    border-color: #ff7a00;
-    background-color: rgba(255, 122, 0, 0.05);
+    border-color: #2563EB;
+    background-color: rgba(37, 99, 235, 0.05);
 }
 
-/* Outline buttons turn solid orange when clicked/active */
+/* Outline buttons turn solid blue when clicked/active */
 .advayam-btn-outline:active {
-    background-color: #ff7a00 !important;
-    color: #000000 !important;
-    border-color: #ff7a00 !important;
+    background-color: #2563EB !important;
+    color: #ffffff !important;
+    border-color: #2563EB !important;
 }
 
-/* When outline buttons are active/clicked, the icon turns black */
+/* When outline buttons are active/clicked, the icon turns white */
 .advayam-btn-outline:active .advayam-btn-icon {
-    filter: none;
+    filter: invert(100%) brightness(200%);
 }
 
 /* 3. Activity Bar Customization */
@@ -240,7 +241,7 @@
 }
 
 .monaco-workbench .part.activitybar .action-item.active::after {
-    color: #ff7a00;
+    color: #2563EB;
 }
 
 .monaco-workbench .part.activitybar .action-item[title*="Board"]::after { content: "Board"; }
@@ -252,7 +253,7 @@
 .monaco-workbench .part.activitybar .action-item[title*="Settings"]::after { content: "Settings"; }
 
 .monaco-workbench .part.activitybar .action-item.active {
-    background-color: rgba(255, 122, 0, 0.05) !important;
+    background-color: rgba(37, 99, 235, 0.05) !important;
 }
 
 /* Branded Activity Bar Footer */
@@ -314,7 +315,7 @@
     height: 36px;
     background-color: #1a1a1a;
     border-radius: 6px;
-    border: 1px solid rgba(255, 122, 0, 0.15);
+    border: 1px solid rgba(37, 99, 235, 0.15);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -364,7 +365,7 @@
 }
 
 .board-manager-search:focus {
-    border-color: #ff7a00;
+    border-color: #2563EB;
 }
 
 .board-manager-list {
@@ -390,14 +391,14 @@
 }
 
 .board-manager-item:hover {
-    border-color: rgba(255, 122, 0, 0.3);
+    border-color: rgba(37, 99, 235, 0.3);
     color: #f5f5f5;
 }
 
 .board-manager-item.selected {
-    border-color: #ff7a00;
-    color: #ff7a00;
-    background-color: rgba(255, 122, 0, 0.02);
+    border-color: #2563EB;
+    color: #2563EB;
+    background-color: rgba(37, 99, 235, 0.02);
 }
 
 .board-manager-item-dot {
@@ -414,9 +415,9 @@
 
 .board-manager-add-btn {
     background-color: transparent;
-    border: 1px dashed rgba(255, 122, 0, 0.4);
+    border: 1px dashed rgba(37, 99, 235, 0.4);
     border-radius: 8px;
-    color: #ff7a00;
+    color: #2563EB;
     padding: 10px;
     text-align: center;
     font-size: 11px;
@@ -427,8 +428,8 @@
 
 .board-manager-add-btn:hover {
     border-style: solid;
-    border-color: #ff7a00;
-    background-color: rgba(255, 122, 0, 0.05);
+    border-color: #2563EB;
+    background-color: rgba(37, 99, 235, 0.05);
 }
 
 /* 5. Custom Auxiliary (Right) Sidebar views */
@@ -486,8 +487,8 @@
 }
 
 .quick-action-btn:hover {
-    border-color: #ff7a00;
-    color: #ff7a00;
+    border-color: #2563EB;
+    color: #2563EB;
 }
 
 .recent-projects-pane {
@@ -511,7 +512,7 @@
 }
 
 .recent-project-link:hover .recent-project-link-name {
-    color: #ff7a00;
+    color: #2563EB;
 }
 
 .recent-project-link-path {
@@ -540,7 +541,7 @@
     color: #333333;
 }
 .vs .advayam-dropdown:hover, .hc-light .advayam-dropdown:hover {
-    border-color: rgba(255, 122, 0, 0.6);
+    border-color: rgba(37, 99, 235, 0.6);
     color: #000000;
 }
 .vs .advayam-activitybar-footer, .hc-light .advayam-activitybar-footer {
@@ -570,7 +571,7 @@
     color: #333333;
 }
 .vs .board-manager-item:hover, .hc-light .board-manager-item:hover {
-    border-color: rgba(255, 122, 0, 0.4);
+    border-color: rgba(37, 99, 235, 0.4);
     color: #000000;
 }
 .vs .board-manager-item-dot, .hc-light .board-manager-item-dot {
@@ -585,8 +586,8 @@
     color: #333333;
 }
 .vs .quick-action-btn:hover, .hc-light .quick-action-btn:hover {
-    border-color: #ff7a00;
-    color: #ff7a00;
+    border-color: #2563EB;
+    color: #2563EB;
 }
 .vs .recent-project-link-name, .hc-light .recent-project-link-name {
     color: #333333;

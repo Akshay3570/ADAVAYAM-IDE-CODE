@@ -36,10 +36,10 @@ export const iconForeground = registerColor('icon.foreground',
 
 	export const focusBorder = registerColor('focusBorder',
 		{
-			dark: '#FF7A00',
-			light: '#FF7A00',
-			hcDark: '#FF7A00',
-			hcLight: '#FF7A00'
+			dark: '#60A5FA',
+			light: '#2563EB',
+			hcDark: '#60A5FA',
+			hcLight: '#2563EB'
 		},
 		nls.localize('focusBorder', "Overall border color for focused elements.")
 	);
@@ -61,10 +61,10 @@ export const selectionBackground = registerColor('selection.background',
 export const textLinkForeground = registerColor(
     'textLink.foreground',
     {
-        light: '#FF7A00',
-        dark: '#FF7A00',
-        hcDark: '#FF7A00',
-        hcLight: '#FF7A00'
+        light: '#2563EB',
+        dark: '#60A5FA',
+        hcDark: '#60A5FA',
+        hcLight: '#2563EB'
     },
     nls.localize('textLinkForeground', "Foreground color for links in text.")
 );
@@ -72,10 +72,10 @@ export const textLinkForeground = registerColor(
 export const textLinkActiveForeground = registerColor(
     'textLink.activeForeground',
     {
-        light: '#FFA64D',
-        dark: '#FFA64D',
-        hcDark: '#FFA64D',
-        hcLight: '#FFA64D'
+        light: '#60A5FA',
+        dark: '#3B82F6',
+        hcDark: '#3B82F6',
+        hcLight: '#60A5FA'
     },
     nls.localize('textLinkActiveForeground', "Foreground color for links in text when clicked on and on mouse hover.")
 );

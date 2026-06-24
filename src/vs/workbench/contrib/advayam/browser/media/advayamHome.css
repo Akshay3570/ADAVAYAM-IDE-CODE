@@ -18,7 +18,7 @@
 
 .advayam-header {
     text-align: center;
-    border: 1px solid rgba(255, 122, 0, 0.25);
+    border: 1px solid rgba(37, 99, 235, 0.25);
     border-radius: 16px;
     background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
     padding: 40px 20px;
@@ -34,17 +34,17 @@
     left: -50%;
     width: 200%;
     height: 200%;
-    background: radial-gradient(circle, rgba(255, 122, 0, 0.04) 0%, transparent 60%);
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.04) 0%, transparent 60%);
     pointer-events: none;
 }
 
 .advayam-title {
-    color: #ff7a00;
+    color: #2563EB;
     font-size: 52px;
     font-weight: 800;
     margin: 0;
     letter-spacing: 6px;
-    text-shadow: 0 0 20px rgba(255, 122, 0, 0.15);
+    text-shadow: 0 0 20px rgba(37, 99, 235, 0.15);
 }
 
 .advayam-subtitle {
@@ -64,11 +64,11 @@
 .advayam-section-title {
     font-size: 18px;
     font-weight: 600;
-    color: #ff7a00;
+    color: #2563EB;
     margin: 0;
     text-transform: uppercase;
     letter-spacing: 1.5px;
-    border-left: 3px solid #ff7a00;
+    border-left: 3px solid #2563EB;
     padding-left: 10px;
 }
 
@@ -90,16 +90,16 @@
 }
 
 .advayam-board-card:hover {
-    border-color: rgba(255, 122, 0, 0.4);
+    border-color: rgba(37, 99, 235, 0.4);
     background: #181818;
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(255, 122, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
 }
 
 .advayam-board-card.selected {
-    border-color: #ff7a00;
+    border-color: #2563EB;
     background: linear-gradient(180deg, #181818 0%, #0e0e0e 100%);
-    box-shadow: 0 0 12px rgba(255, 122, 0, 0.25);
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.25);
 }
 
 .advayam-board-card.selected::after {
@@ -108,8 +108,8 @@
     bottom: -6px;
     left: 50%;
     transform: translateX(-50%);
-    background: #ff7a00;
-    color: #000000;
+    background: #2563EB;
+    color: #ffffff;
     font-size: 8px;
     font-weight: 800;
     padding: 1px 6px;
@@ -125,7 +125,7 @@
 }
 
 .advayam-board-card.selected .advayam-board-name {
-    color: #ff7a00;
+    color: #2563EB;
 }
 
 .advayam-board-desc {
@@ -159,11 +159,11 @@
 }
 
 .advayam-action-card:hover {
-    border-color: #ff7a00;
+    border-color: #2563EB;
     background: #181818;
-    color: #ff7a00;
+    color: #2563EB;
     transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(255, 122, 0, 0.08);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.08);
 }
 
 .advayam-action-icon {
@@ -172,12 +172,12 @@
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
-    filter: invert(53%) sepia(91%) saturate(2878%) hue-rotate(13deg) brightness(101%) contrast(101%);
+    filter: invert(31%) sepia(96%) saturate(3015%) hue-rotate(215deg) brightness(97%) contrast(97%);
     transition: filter 0.2s ease, transform 0.2s ease;
 }
 
 .advayam-action-card:hover .advayam-action-icon {
-    filter: invert(53%) sepia(91%) saturate(2878%) hue-rotate(13deg) brightness(115%) contrast(101%);
+    filter: invert(65%) sepia(42%) saturate(3755%) hue-rotate(201deg) brightness(102%) contrast(98%);
     transform: scale(1.05);
 }
 
@@ -221,7 +221,7 @@
 }
 
 .advayam-project-item:hover {
-    background: rgba(255, 122, 0, 0.04);
+    background: rgba(37, 99, 235, 0.04);
 }
 
 .advayam-project-info {
@@ -238,7 +238,7 @@
 }
 
 .advayam-project-item:hover .advayam-project-name {
-    color: #ff7a00;
+    color: #2563EB;
 }
 
 .advayam-project-path {
@@ -275,12 +275,12 @@
     border-color: rgba(0, 0, 0, 0.08);
 }
 .vs .advayam-board-card:hover, .hc-light .advayam-board-card:hover {
-    border-color: rgba(255, 122, 0, 0.4);
+    border-color: rgba(37, 99, 235, 0.4);
     background: #fdfdfd;
 }
 .vs .advayam-board-card.selected, .hc-light .advayam-board-card.selected {
     background: linear-gradient(180deg, #ffffff 0%, #f7f7f7 100%);
-    border-color: #ff7a00;
+    border-color: #2563EB;
 }
 .vs .advayam-board-name, .hc-light .advayam-board-name {
     color: #333333;
@@ -294,9 +294,9 @@
     color: #333333;
 }
 .vs .advayam-action-card:hover, .hc-light .advayam-action-card:hover {
-    border-color: #ff7a00;
+    border-color: #2563EB;
     background: #fdfdfd;
-    color: #ff7a00;
+    color: #2563EB;
 }
 .vs .advayam-projects-list, .hc-light .advayam-projects-list {
     background: #ffffff;
