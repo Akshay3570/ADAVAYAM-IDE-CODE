@@ -247,7 +247,8 @@
 }
 
 /* Menubar */
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .menubar {
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .menubar,
+.monaco-workbench .part.titlebar > .titlebar-container .advayam-titlebar-left > .menubar {
 	/* move menubar above drag region as negative z-index on drag region cause greyscale AA */
 	z-index: 2500;
 	min-width: 36px;
@@ -255,7 +256,8 @@
 	order: 2;
 }
 
-.monaco-workbench.web .part.titlebar > .titlebar-container > .titlebar-left > .menubar {
+.monaco-workbench.web .part.titlebar > .titlebar-container > .titlebar-left > .menubar,
+.monaco-workbench.web .part.titlebar > .titlebar-container .advayam-titlebar-left > .menubar {
 	margin-left: 4px;
 }
 
@@ -617,8 +619,8 @@
 }
 
 .monaco-workbench .part.titlebar > .titlebar-container .advayam-btn-solid:hover {
-	background-color: #FFA857;
-	border-color: #FFA857;
+	background-color: #FF7500;
+	border-color: #FF7500;
 }
 
 .monaco-workbench .part.titlebar > .titlebar-container .advayam-btn-outline {

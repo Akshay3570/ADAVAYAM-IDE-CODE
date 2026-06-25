@@ -29,8 +29,6 @@ import { Action2, IMenu, IMenuService, MenuId, registerAction2 } from '../../../
 import { IContextKey, IContextKeyService } from '../../../../platform/contextkey/common/contextkey.js';
 import { IHostService } from '../../../services/host/browser/host.js';
 import { IWorkspaceContextService, WorkbenchState } from '../../../../platform/workspace/common/workspace.js';
-import { IQuickInputService } from '../../../../platform/quickinput/common/quickInput.js';
-import { IFileDialogService } from '../../../../platform/dialogs/common/dialogs.js';
 import { WindowTitle } from './windowTitle.js';
 import { CommandCenterControl } from './commandCenterControl.js';
 import { Categories } from '../../../../platform/action/common/actionCommonCategories.js';
@@ -979,84 +977,15 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 
 	private renderAdvayamTitlebar(): void {
 		const workspaceContextService = this.instantiationService.invokeFunction(accessor => accessor.get(IWorkspaceContextService));
-		const configurationService = this.configurationService;
-		const quickInputService = this.instantiationService.invokeFunction(accessor => accessor.get(IQuickInputService));
-		const fileDialogService = this.instantiationService.invokeFunction(accessor => accessor.get(IFileDialogService));
 
 		const container = append(this.rootContainer, $('.advayam-titlebar-container'));
 
 		// Left Content: Logo + Brand
 		this.leftContent = append(container, $('.advayam-titlebar-left'));
 		append(this.leftContent, $('.advayam-logo'));
-		const logoText = append(this.leftContent, $('.advayam-logo-text'));
-		logoText.innerText = 'ADVAYAM IDE';
 
 		// Center Content: Selector dropdowns + Buttons
 		this.centerContent = append(container, $('.advayam-titlebar-center'));
-
-		// Project Selector Dropdown
-		const projectDropdown = append(this.centerContent, $('.advayam-dropdown'));
-		const projectLabel = append(projectDropdown, $('span'));
-		const updateProjectLabel = () => {
-			const folders = workspaceContextService.getWorkspace().folders;
-			projectLabel.innerText = folders.length > 0 ? folders[0].name : 'No Open Project';
-		};
-		updateProjectLabel();
-		this._register(workspaceContextService.onDidChangeWorkspaceFolders(() => updateProjectLabel()));
-		this._register(workspaceContextService.onDidChangeWorkbenchState(() => updateProjectLabel()));
-		
-		append(projectDropdown, $('span.advayam-dropdown-arrow')).innerText = ' ▼';
-		projectDropdown.addEventListener('click', async () => {
-			const selected = await fileDialogService.showOpenDialog({
-				openLabel: 'Open Project',
-				canSelectFiles: false,
-				canSelectFolders: true,
-				canSelectMany: false,
-				title: 'Open Advayam Project Folder'
-			});
-			if (selected && selected.length > 0) {
-				this.hostService.openWindow([{ folderUri: selected[0] }], { forceReuseWindow: true });
-			}
-		});
-
-		// Board Selector Dropdown
-		const boardDropdown = append(this.centerContent, $('.advayam-dropdown'));
-		const statusDot = append(boardDropdown, $('span.advayam-status-dot'));
-		const boardLabel = append(boardDropdown, $('span'));
-		
-		const updateBoardLabel = () => {
-			const board = configurationService.getValue<string>('advayam.board');
-			if (board) {
-				boardLabel.innerText = ` ${board} - Connected`;
-				statusDot.style.backgroundColor = '#4cd964';
-				statusDot.style.boxShadow = '0 0 6px #4cd964';
-			} else {
-				boardLabel.innerText = ` Select Board`;
-				statusDot.style.backgroundColor = '#888888';
-				statusDot.style.boxShadow = 'none';
-			}
-		};
-		updateBoardLabel();
-		this._register(configurationService.onDidChangeConfiguration(e => {
-			if (e.affectsConfiguration('advayam.board')) {
-				updateBoardLabel();
-			}
-		}));
-		
-		append(boardDropdown, $('span.advayam-dropdown-arrow')).innerText = ' ▼';
-		boardDropdown.addEventListener('click', async () => {
-			const boards = [
-				{ label: 'ESP32', description: 'WiFi + Bluetooth' },
-				{ label: 'ESP32-S3', description: 'WiFi + Bluetooth + USB' },
-				{ label: 'RP2040', description: 'Dual-Core Cortex-M0+' },
-				{ label: 'STM32H563', description: 'ARM Cortex-M33' }
-			];
-			const selected = await quickInputService.pick(boards, { placeHolder: 'Select an Advayam board' });
-			if (selected) {
-				await configurationService.updateValue('advayam.board', selected.label);
-			}
-		});
-
 
 		// Actions Container
 		const actionsContainer = append(this.centerContent, $('.advayam-actions-container'));
@@ -1065,28 +994,22 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 		buildBtn.title = 'Build';
 		const buildIcon = append(buildBtn, $('img.advayam-btn-icon')) as HTMLImageElement;
 		buildIcon.src = FileAccess.asBrowserUri('vs/workbench/contrib/advayam/browser/media/build.png').toString(true);
-		const buildText = append(buildBtn, $('span.advayam-btn-text'));
-		buildText.innerText = 'Build';
 		buildBtn.addEventListener('click', () => {
 			console.log('Build clicked');
 		});
 
-		const uploadBtn = append(actionsContainer, $('.advayam-btn.advayam-btn-outline'));
+		const uploadBtn = append(actionsContainer, $('.advayam-btn.advayam-btn-solid'));
 		uploadBtn.title = 'Upload';
 		const uploadIcon = append(uploadBtn, $('img.advayam-btn-icon')) as HTMLImageElement;
 		uploadIcon.src = FileAccess.asBrowserUri('vs/workbench/contrib/advayam/browser/media/upload.png').toString(true);
-		const uploadText = append(uploadBtn, $('span.advayam-btn-text'));
-		uploadText.innerText = 'Upload';
 		uploadBtn.addEventListener('click', () => {
 			console.log('Upload clicked');
 		});
 
-		const monitorBtn = append(actionsContainer, $('.advayam-btn.advayam-btn-outline'));
+		const monitorBtn = append(actionsContainer, $('.advayam-btn.advayam-btn-solid'));
 		monitorBtn.title = 'Monitor';
 		const monitorIcon = append(monitorBtn, $('img.advayam-btn-icon')) as HTMLImageElement;
 		monitorIcon.src = FileAccess.asBrowserUri('vs/workbench/contrib/advayam/browser/media/computer.png').toString(true);
-		const monitorText = append(monitorBtn, $('span.advayam-btn-text'));
-		monitorText.innerText = 'Monitor';
 		monitorBtn.addEventListener('click', () => {
 			console.log('Monitor clicked');
 		});
@@ -1094,7 +1017,6 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 		// Dynamically show/hide board dropdown and build actions based on workspace open state
 		const updateVisibility = () => {
 			const hasWorkspace = workspaceContextService.getWorkbenchState() !== WorkbenchState.EMPTY;
-			boardDropdown.style.display = hasWorkspace ? 'flex' : 'none';
 			actionsContainer.style.display = hasWorkspace ? 'flex' : 'none';
 		};
 		updateVisibility();

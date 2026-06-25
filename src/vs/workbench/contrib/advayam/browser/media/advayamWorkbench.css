@@ -23,6 +23,9 @@
     --vscode-titleBar-border: rgba(255, 117, 0, 0.15) !important;
     --vscode-tab-activeBackground: #0b0b0b !important;
     --vscode-tab-activeBorderTop: #FF7500 !important;
+    --vscode-button-background: #FF7500 !important;
+    --vscode-button-hoverBackground: #FFA857 !important;
+    --vscode-button-foreground: #ffffff !important;
 }
 
 .monaco-workbench.vs,
@@ -46,6 +49,9 @@
     --vscode-titleBar-border: rgba(255, 255, 255, 0.2) !important;
     --vscode-tab-activeBackground: #f8fafc !important;
     --vscode-tab-activeBorderTop: #FF7500 !important;
+    --vscode-button-background: #FF7500 !important;
+    --vscode-button-hoverBackground: #FFA857 !important;
+    --vscode-button-foreground: #ffffff !important;
 }
 
 /* Direct Status Bar Overrides */
