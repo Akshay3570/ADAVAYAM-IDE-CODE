@@ -26,6 +26,8 @@
     --vscode-button-background: #FF7500 !important;
     --vscode-button-hoverBackground: #FFA857 !important;
     --vscode-button-foreground: #ffffff !important;
+    --vscode-textLink-foreground: #FF7500 !important;
+    --vscode-textLink-activeForeground: #FFA857 !important;
 }
 
 .monaco-workbench.vs,
@@ -52,6 +54,8 @@
     --vscode-button-background: #FF7500 !important;
     --vscode-button-hoverBackground: #FFA857 !important;
     --vscode-button-foreground: #ffffff !important;
+    --vscode-textLink-foreground: #FF7500 !important;
+    --vscode-textLink-activeForeground: #FFA857 !important;
 }
 
 /* Direct Status Bar Overrides */
