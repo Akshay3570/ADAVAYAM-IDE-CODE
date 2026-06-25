@@ -146,7 +146,7 @@ export class AdvayamHomeEditor extends EditorPane {
 								<span class="pin-line"></span>
 							</div>
 							<div class="microchip-body">
-								<span class="chip-name">ESP32-S3</span>
+								<span class="chip-name" style="font-size: 7px; text-align: center; display: block; line-height: 1.1;">ESP32 S3 DevKit M1</span>
 							</div>
 							<div class="microchip-pins-right">
 								<span class="pin-line"></span>
@@ -464,7 +464,7 @@ export class AdvayamHomeEditor extends EditorPane {
 
 			// Determine source file content based on board
 			let mainCppContent = '';
-			if (board.startsWith('ESP32')) {
+			if (board.startsWith('ESP32') || board.startsWith('Arduino') || board.startsWith('ESP31')) {
 				mainCppContent = `#include <Arduino.h>
 
 void setup() {
@@ -480,7 +480,7 @@ void loop() {
   Serial.println("Hello from Advayam on ${board}!");
 }
 `;
-			} else if (board === 'RP2040') {
+			} else if (board === 'Raspberry Pi Pico' || board === 'RP2040') {
 				mainCppContent = `#include <stdio.h>
 #include "pico/stdlib.h"
 

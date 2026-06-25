@@ -459,18 +459,20 @@ export class BoardDetailsView extends ViewPane {
         if (configuredPort) {
             this.settingsPortEl.innerText = configuredPort;
         } else {
-            if (boardId === 'ESP32-S3') {
+            if (boardId === 'ESP32 S3 DevKit M1') {
                 this.settingsPortEl.innerText = 'COM5';
-            } else if (boardId === 'RP2040') {
+            } else if (boardId === 'Arduino Uno' || boardId === 'Arduino Nano') {
                 this.settingsPortEl.innerText = 'COM3';
-            } else if (boardId === 'STM32H563') {
-                this.settingsPortEl.innerText = 'COM9';
+            } else if (boardId === 'ESP31 MicroPython') {
+                this.settingsPortEl.innerText = 'COM7';
+            } else if (boardId === 'Raspberry Pi Pico') {
+                this.settingsPortEl.innerText = 'COM6';
             } else {
                 this.settingsPortEl.innerText = 'COM4';
             }
         }
 
-        if (boardId === 'ESP32-S3') {
+        if (boardId === 'ESP32 S3 DevKit M1') {
             this.settingsSpeedEl.innerText = '921600 baud';
         } else {
             this.settingsSpeedEl.innerText = '115200 baud';
@@ -479,34 +481,48 @@ export class BoardDetailsView extends ViewPane {
 
     private getSpecs(boardId: string): { label: string, value: string }[] {
         switch (boardId) {
-            case 'ESP32-S3':
+            case 'ESP32 S3 DevKit M1':
                 return [
                     { label: 'MCU', value: 'ESP32-S3 Dual Core @ 240MHz' },
                     { label: 'FLASH', value: '8MB' },
                     { label: 'RAM', value: '512KB SRAM + 8MB PSRAM' },
-                    { label: 'IO PINS', value: '45 (GPIOs, SPI, I2C, UART, USB)' }
+                    { label: 'IO PINS', value: '45' }
                 ];
-            case 'RP2040':
+            case 'Arduino Uno':
+                return [
+                    { label: 'MCU', value: 'ATmega328P @ 16MHz' },
+                    { label: 'FLASH', value: '32KB' },
+                    { label: 'RAM', value: '2KB SRAM' },
+                    { label: 'IO PINS', value: '14 Digital, 6 Analog' }
+                ];
+            case 'Arduino Nano':
+                return [
+                    { label: 'MCU', value: 'ATmega328P @ 16MHz' },
+                    { label: 'FLASH', value: '32KB' },
+                    { label: 'RAM', value: '2KB SRAM' },
+                    { label: 'IO PINS', value: '14 Digital, 8 Analog' }
+                ];
+            case 'ESP31 MicroPython':
+                return [
+                    { label: 'MCU', value: 'Tensilica L106 @ 160MHz' },
+                    { label: 'FLASH', value: '4MB' },
+                    { label: 'RAM', value: '128KB SRAM' },
+                    { label: 'IO PINS', value: '17' }
+                ];
+            case 'Raspberry Pi Pico':
                 return [
                     { label: 'MCU', value: 'RP2040 Dual Core @ 133MHz' },
-                    { label: 'FLASH', value: '2MB / 16MB' },
-                    { label: 'RAM', value: '264KB SRAM' },
-                    { label: 'IO PINS', value: '30 (GPIOs, SPI, I2C, UART)' }
-                ];
-            case 'STM32H563':
-                return [
-                    { label: 'MCU', value: 'STM32H563 ARM Cortex-M33 @ 250MHz' },
                     { label: 'FLASH', value: '2MB' },
-                    { label: 'RAM', value: '640KB SRAM' },
-                    { label: 'IO PINS', value: '138 (GPIOs, SPI, I2C, UART, CAN)' }
+                    { label: 'RAM', value: '264KB SRAM' },
+                    { label: 'IO PINS', value: '30' }
                 ];
-            case 'ESP32':
+            case 'ESP32DevKit':
             default:
                 return [
                     { label: 'MCU', value: 'ESP32 Dual Core @ 240MHz' },
                     { label: 'FLASH', value: '4MB' },
                     { label: 'RAM', value: '520KB SRAM' },
-                    { label: 'IO PINS', value: '38 (GPIOs, SPI, I2C, UART)' }
+                    { label: 'IO PINS', value: '38' }
                 ];
         }
     }
@@ -537,10 +553,10 @@ export class BoardDetailsView extends ViewPane {
             { label: 'GPIO22', color: '#007aff', type: 'I2C' }
         ];
 
-        if (boardId === 'ESP32-S3') {
+        if (boardId === 'ESP32 S3 DevKit M1') {
             boardColor = '#FF7500';
             boardLabel = 'ESP32-S3 DevKit';
-            moduleLabel = 'ESP32-S3-WROOM';
+            moduleLabel = 'ESP32-S3';
             leftPins = [
                 { label: '3V3', color: '#ff3b30', type: 'PWR' },
                 { label: 'EN', color: '#555555', type: 'RST' },
@@ -555,10 +571,64 @@ export class BoardDetailsView extends ViewPane {
                 { label: 'GPIO19', color: '#007aff', type: 'USB' },
                 { label: 'GPIO20', color: '#007aff', type: 'USB' }
             ];
-        } else if (boardId === 'RP2040') {
-            boardColor = '#00a2e8'; // Raspberry blue
-            boardLabel = 'Raspberry Pi Pico';
-            moduleLabel = 'RP2-B2';
+        } else if (boardId === 'Arduino Uno') {
+            boardColor = '#00878f';
+            boardLabel = 'Arduino Uno';
+            moduleLabel = 'ATmega328P';
+            leftPins = [
+                { label: '5V', color: '#ff3b30', type: 'PWR' },
+                { label: 'RESET', color: '#555555', type: 'RST' },
+                { label: 'A0', color: '#ff9500', type: 'ADC' },
+                { label: 'A1', color: '#ff9500', type: 'ADC' },
+                { label: 'A2', color: '#ff9500', type: 'ADC' }
+            ];
+            rightPins = [
+                { label: 'GND', color: '#111111', type: 'GND', textCol: '#fff' },
+                { label: 'D13', color: '#007aff', type: 'SPI' },
+                { label: 'D12', color: '#007aff', type: 'SPI' },
+                { label: 'D11', color: '#007aff', type: 'SPI' },
+                { label: 'D10', color: '#007aff', type: 'SPI' }
+            ];
+        } else if (boardId === 'Arduino Nano') {
+            boardColor = '#00878f';
+            boardLabel = 'Arduino Nano';
+            moduleLabel = 'ATmega328P';
+            leftPins = [
+                { label: 'TX', color: '#4cd964', type: 'UART', textCol: '#000' },
+                { label: 'RX', color: '#4cd964', type: 'UART', textCol: '#000' },
+                { label: 'RESET', color: '#555555', type: 'RST' },
+                { label: 'GND', color: '#111111', type: 'GND', textCol: '#fff' },
+                { label: 'D2', color: '#ff9500', type: 'GPIO' }
+            ];
+            rightPins = [
+                { label: 'VIN', color: '#ff3b30', type: 'PWR' },
+                { label: 'GND', color: '#111111', type: 'GND', textCol: '#fff' },
+                { label: 'RESET', color: '#555555', type: 'RST' },
+                { label: '5V', color: '#ff3b30', type: 'PWR' },
+                { label: 'A7', color: '#ff9500', type: 'ADC' }
+            ];
+        } else if (boardId === 'ESP31 MicroPython') {
+            boardColor = '#663399';
+            boardLabel = 'ESP31 Dev';
+            moduleLabel = 'ESP31';
+            leftPins = [
+                { label: '3V3', color: '#ff3b30', type: 'PWR' },
+                { label: 'RST', color: '#555555', type: 'RST' },
+                { label: 'GPIO12', color: '#ff9500', type: 'GPIO' },
+                { label: 'GPIO13', color: '#ff9500', type: 'GPIO' },
+                { label: 'GPIO14', color: '#ff9500', type: 'GPIO' }
+            ];
+            rightPins = [
+                { label: 'GND', color: '#111111', type: 'GND', textCol: '#fff' },
+                { label: 'TXD', color: '#4cd964', type: 'UART', textCol: '#000' },
+                { label: 'RXD', color: '#4cd964', type: 'UART', textCol: '#000' },
+                { label: 'SDA', color: '#007aff', type: 'I2C' },
+                { label: 'SCL', color: '#007aff', type: 'I2C' }
+            ];
+        } else if (boardId === 'Raspberry Pi Pico') {
+            boardColor = '#00a2e8';
+            boardLabel = 'RPi Pico';
+            moduleLabel = 'RP2040';
             leftPins = [
                 { label: 'GP0', color: '#ff9500', type: 'GPIO' },
                 { label: 'GP1', color: '#ff9500', type: 'GPIO' },
@@ -573,23 +643,23 @@ export class BoardDetailsView extends ViewPane {
                 { label: '3V3_EN', color: '#555555', type: 'RST' },
                 { label: '3V3_OUT', color: '#ff3b30', type: 'PWR' }
             ];
-        } else if (boardId === 'STM32H563') {
-            boardColor = '#00205b'; // ST blue
-            boardLabel = 'NUCLEO-H563ZI';
-            moduleLabel = 'STM32H563';
+        } else if (boardId === 'ESP32DevKit') {
+            boardColor = '#FF7500';
+            boardLabel = 'ESP32 DevKit';
+            moduleLabel = 'ESP32-WROOM';
             leftPins = [
-                { label: 'VDD', color: '#ff3b30', type: 'PWR' },
-                { label: 'NRST', color: '#555555', type: 'RST' },
-                { label: 'PA0', color: '#ff9500', type: 'ADC' },
-                { label: 'PA1', color: '#ff9500', type: 'ADC' },
-                { label: 'PA2', color: '#ff9500', type: 'ADC' }
+                { label: '3V3', color: '#ff3b30', type: 'PWR' },
+                { label: 'EN', color: '#555555', type: 'RST' },
+                { label: 'GPIO36', color: '#ff9500', type: 'ADC' },
+                { label: 'GPIO39', color: '#ff9500', type: 'ADC' },
+                { label: 'GPIO34', color: '#ff9500', type: 'ADC' }
             ];
             rightPins = [
                 { label: 'GND', color: '#111111', type: 'GND', textCol: '#fff' },
-                { label: 'PB0', color: '#007aff', type: 'GPIO' },
-                { label: 'PB1', color: '#007aff', type: 'GPIO' },
-                { label: 'PC0', color: '#ff9500', type: 'GPIO' },
-                { label: 'PC1', color: '#ff9500', type: 'GPIO' }
+                { label: 'RX0', color: '#4cd964', type: 'UART', textCol: '#000' },
+                { label: 'TX0', color: '#4cd964', type: 'UART', textCol: '#000' },
+                { label: 'GPIO21', color: '#007aff', type: 'I2C' },
+                { label: 'GPIO22', color: '#007aff', type: 'I2C' }
             ];
         }
 

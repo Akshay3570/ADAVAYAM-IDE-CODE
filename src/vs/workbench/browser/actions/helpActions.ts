@@ -5,7 +5,7 @@
 
 import { localize, localize2 } from '../../../nls.js';
 import product from '../../../platform/product/common/product.js';
-import { isMacintosh, isLinux, language, isWeb } from '../../../base/common/platform.js';
+import { isMacintosh, isLinux, isWeb } from '../../../base/common/platform.js';
 import { ITelemetryService } from '../../../platform/telemetry/common/telemetry.js';
 import { IOpenerService } from '../../../platform/opener/common/opener.js';
 import { URI } from '../../../base/common/uri.js';
@@ -18,6 +18,8 @@ import { Categories } from '../../../platform/action/common/actionCommonCategori
 import { ICommandService } from '../../../platform/commands/common/commands.js';
 // import { ContextKeyExpr } from '../../../platform/contextkey/common/contextkey.js';
 import { IsSessionsWindowContext } from '../../common/contextkeys.js';
+import { FileAccess } from '../../../base/common/network.js';
+import { IEditorService } from '../../services/editor/common/editorService.js';
 
 class KeybindingsReferenceAction extends Action2 {
 
@@ -243,7 +245,7 @@ class OpenRequestFeatureUrlAction extends Action2 {
 class OpenLicenseUrlAction extends Action2 {
 
 	static readonly ID = 'workbench.action.openLicenseUrl';
-	static readonly AVAILABLE = !!(isWeb ? product.serverLicense : product.licenseUrl);
+	static readonly AVAILABLE = true;
 
 	constructor() {
 		super({
@@ -263,18 +265,12 @@ class OpenLicenseUrlAction extends Action2 {
 	}
 
 	run(accessor: ServicesAccessor): void {
-		const productService = accessor.get(IProductService);
-		const openerService = accessor.get(IOpenerService);
-		const url = isWeb ? productService.serverLicenseUrl : productService.licenseUrl;
-
-		if (url) {
-			if (language) {
-				const queryArgChar = url.indexOf('?') > 0 ? '&' : '?';
-				openerService.open(URI.parse(`${url}${queryArgChar}lang=${language}`));
-			} else {
-				openerService.open(URI.parse(url));
-			}
-		}
+		const editorService = accessor.get(IEditorService);
+		const licenseUri = FileAccess.asFileUri('vs/../../LICENSE.txt');
+		editorService.openEditor({
+			resource: licenseUri,
+			options: { pinned: true }
+		});
 	}
 }
 

@@ -58,7 +58,7 @@ export class AdvayamHome {
 
                 .boards {
                     display: grid;
-                    grid-template-columns: repeat(4, 1fr);
+                    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
                     gap: 20px;
                 }
 
@@ -117,23 +117,33 @@ export class AdvayamHome {
                 <div class="boards">
 
                     <div class="board-card">
-                        <div class="board-name">ESP32</div>
-                        <div>WiFi + Bluetooth</div>
+                        <div class="board-name">ESP32DevKit</div>
+                        <div>ESP32 DevKit V1 - Dual-Core WiFi/BT</div>
                     </div>
 
                     <div class="board-card">
-                        <div class="board-name">ESP32-S3</div>
-                        <div>USB + AI Acceleration</div>
+                        <div class="board-name">ESP32 S3 DevKit M1</div>
+                        <div>ESP32-S3 DevKit - Dual-Core AI/USB</div>
                     </div>
 
                     <div class="board-card">
-                        <div class="board-name">RP2040</div>
-                        <div>Dual-Core Cortex M0+</div>
+                        <div class="board-name">Arduino Uno</div>
+                        <div>Arduino Uno - ATmega328P</div>
                     </div>
 
                     <div class="board-card">
-                        <div class="board-name">STM32H563</div>
-                        <div>Cortex M33</div>
+                        <div class="board-name">Arduino Nano</div>
+                        <div>Arduino Nano - ATmega328P</div>
+                    </div>
+
+                    <div class="board-card">
+                        <div class="board-name">ESP31 MicroPython</div>
+                        <div>ESP31 - MicroPython Firmware</div>
+                    </div>
+
+                    <div class="board-card">
+                        <div class="board-name">Raspberry Pi Pico</div>
+                        <div>Raspberry Pi Pico - RP2040</div>
                     </div>
 
                 </div>

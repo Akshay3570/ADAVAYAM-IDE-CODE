@@ -11,8 +11,8 @@ export interface AdvayamBoardDefinition {
 
 export const ADVAYAM_BOARDS: readonly AdvayamBoardDefinition[] = [
 	{
-		id: 'ESP32',
-		description: 'WiFi + Bluetooth',
+		id: 'ESP32DevKit',
+		description: 'ESP32 DevKit V1 - Dual-Core WiFi/BT',
 		platformio: {
 			env: 'esp32dev',
 			platform: 'espressif32',
@@ -21,8 +21,8 @@ export const ADVAYAM_BOARDS: readonly AdvayamBoardDefinition[] = [
 		}
 	},
 	{
-		id: 'ESP32-S3',
-		description: 'WiFi + Bluetooth + USB',
+		id: 'ESP32 S3 DevKit M1',
+		description: 'ESP32-S3 DevKit - Dual-Core AI/USB',
 		platformio: {
 			env: 'esp32-s3-devkitc-1',
 			platform: 'espressif32',
@@ -31,22 +31,42 @@ export const ADVAYAM_BOARDS: readonly AdvayamBoardDefinition[] = [
 		}
 	},
 	{
-		id: 'RP2040',
-		description: 'Dual-Core Cortex-M0+',
+		id: 'Arduino Uno',
+		description: 'Arduino Uno - ATmega328P',
 		platformio: {
-			env: 'pico',
-			platform: 'raspberrypi',
-			board: 'pico',
+			env: 'uno',
+			platform: 'atmelavr',
+			board: 'uno',
 			framework: 'arduino'
 		}
 	},
 	{
-		id: 'STM32H563',
-		description: 'ARM Cortex-M33',
+		id: 'Arduino Nano',
+		description: 'Arduino Nano - ATmega328P',
 		platformio: {
-			env: 'stm32h563zi',
-			platform: 'ststm32',
-			board: 'nucleo_h563zi',
+			env: 'nanoatmega328',
+			platform: 'atmelavr',
+			board: 'nanoatmega328',
+			framework: 'arduino'
+		}
+	},
+	{
+		id: 'ESP31 MicroPython',
+		description: 'ESP31 - MicroPython Firmware',
+		platformio: {
+			env: 'esp12e',
+			platform: 'espressif8266',
+			board: 'esp12e',
+			framework: 'arduino'
+		}
+	},
+	{
+		id: 'Raspberry Pi Pico',
+		description: 'Raspberry Pi Pico - RP2040',
+		platformio: {
+			env: 'pico',
+			platform: 'raspberrypi',
+			board: 'pico',
 			framework: 'arduino'
 		}
 	}

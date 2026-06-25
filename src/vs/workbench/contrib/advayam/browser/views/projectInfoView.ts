@@ -195,7 +195,7 @@ export class QuickActionsView extends ViewPane {
     }
 
     private async createNewProject(): Promise<void> {
-        const board = this.configurationService.getValue<string>('advayam.board') || 'ESP32';
+        const board = this.configurationService.getValue<string>('advayam.board') || 'ESP32DevKit';
         const projectName = await this.quickInputService.input({
             prompt: 'Enter name for your new project',
             placeHolder: 'my_advayam_project',
@@ -276,7 +276,7 @@ export class QuickActionsView extends ViewPane {
                     `#include <WiFi.h>\n\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.mode(WIFI_STA);\n  WiFi.disconnect();\n}\n\nvoid loop() {\n  int n = WiFi.scanNetworks();\n  Serial.println("Scan done");\n  delay(5000);\n}\n`;
                 
                 await this.fileService.createFile(srcFolderUri.with({ path: srcFolderUri.path + '/main.cpp' }), VSBuffer.fromString(mainCppContent));
-                const board = this.configurationService.getValue<string>('advayam.board') || 'ESP32';
+                const board = this.configurationService.getValue<string>('advayam.board') || 'ESP32DevKit';
                 await this.fileService.createFile(projectFolderUri.with({ path: projectFolderUri.path + '/platformio.ini' }), VSBuffer.fromString(createPlatformIOIni(board)));
                 await this.hostService.openWindow([{ folderUri: projectFolderUri }], { forceReuseWindow: true });
             } catch (error) {

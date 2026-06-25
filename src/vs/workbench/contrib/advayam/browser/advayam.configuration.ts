@@ -12,6 +12,7 @@ import { IPathService } from '../../../services/path/common/pathService.js';
 import { joinPath } from '../../../../base/common/resources.js';
 import { detectPlatformIOExecutable, getDetectedPlatformIOExecutable } from './advayamPlatformIO.js';
 import { advayamBuildStatusStore } from './advayamBuildStatus.js';
+import { ADVAYAM_BOARDS } from './advayamBoards.js';
 
 
 CommandsRegistry.registerCommand(
@@ -26,24 +27,10 @@ CommandsRegistry.registerCommand(
 
         const selectedBoard =
             await quickInputService.pick(
-                [
-                    {
-                        label: 'ESP32',
-                        description: 'WiFi + Bluetooth'
-                    },
-                    {
-                        label: 'ESP32-S3',
-                        description: 'WiFi + Bluetooth + USB'
-                    },
-                    {
-                        label: 'RP2040',
-                        description: 'Dual-Core Cortex-M0+'
-                    },
-                    {
-                        label: 'STM32H563',
-                        description: 'ARM Cortex-M33'
-                    }
-                ],
+                ADVAYAM_BOARDS.map(board => ({
+                    label: board.id,
+                    description: board.description
+                })),
                 {
                     placeHolder: 'Select an Advayam board'
                 }

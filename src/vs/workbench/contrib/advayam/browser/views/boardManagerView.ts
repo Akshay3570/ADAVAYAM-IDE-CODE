@@ -103,15 +103,24 @@ export class BoardManagerView extends ViewPane {
         let boardName = 'ESP32 DevKit V1';
         let boardDesc = 'ESP32 • WiFi • Bluetooth';
 
-        if (boardId === 'ESP32-S3') {
-            boardName = 'ESP32-S3 DevKit';
-            boardDesc = 'ESP32-S3 • Dual-Core • AI';
-        } else if (boardId === 'RP2040') {
-            boardName = 'RP2040';
-            boardDesc = 'Raspberry Pi • Cortex M0+';
-        } else if (boardId === 'STM32H563') {
-            boardName = 'STM32H563';
-            boardDesc = 'STMicroelectronics • Cortex M33';
+        if (boardId === 'ESP32 S3 DevKit M1') {
+            boardName = 'ESP32-S3 DevKit M1';
+            boardDesc = 'ESP32-S3 • Dual-Core AI • USB';
+        } else if (boardId === 'Arduino Uno') {
+            boardName = 'Arduino Uno';
+            boardDesc = 'ATmega328P • 8-bit MCU';
+        } else if (boardId === 'Arduino Nano') {
+            boardName = 'Arduino Nano';
+            boardDesc = 'ATmega328P • 8-bit MCU';
+        } else if (boardId === 'ESP31 MicroPython') {
+            boardName = 'ESP31 MicroPython';
+            boardDesc = 'ESP31 • MicroPython Firmware';
+        } else if (boardId === 'Raspberry Pi Pico') {
+            boardName = 'Raspberry Pi Pico';
+            boardDesc = 'RP2040 • Dual-Core';
+        } else if (boardId === 'ESP32DevKit') {
+            boardName = 'ESP32 DevKit V1';
+            boardDesc = 'ESP32 • WiFi • Bluetooth';
         }
 
         this.activeCardName.innerText = boardName;
