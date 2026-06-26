@@ -55,7 +55,10 @@ import { IView } from '../../../../base/browser/ui/grid/grid.js';
 import { createInstantHoverDelegate } from '../../../../base/browser/ui/hover/hoverDelegateFactory.js';
 import { IBaseActionViewItemOptions } from '../../../../base/browser/ui/actionbar/actionViewItems.js';
 import { IHoverDelegate } from '../../../../base/browser/ui/hover/hoverDelegate.js';
-import { CommandsRegistry } from '../../../../platform/commands/common/commands.js';
+import { CommandsRegistry, ICommandService } from '../../../../platform/commands/common/commands.js';
+import { IFileService } from '../../../../platform/files/common/files.js';
+import { IQuickInputService } from '../../../../platform/quickinput/common/quickInput.js';
+import { joinPath } from '../../../../base/common/resources.js';
 import { safeIntl } from '../../../../base/common/date.js';
 import { IsCompactTitleBarContext, TitleBarVisibleContext } from '../../../common/contextkeys.js';
 import { ServiceCollection } from '../../../../platform/instantiation/common/serviceCollection.js';
@@ -977,6 +980,9 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 
 	private renderAdvayamTitlebar(): void {
 		const workspaceContextService = this.instantiationService.invokeFunction(accessor => accessor.get(IWorkspaceContextService));
+		const commandService = this.instantiationService.invokeFunction(accessor => accessor.get(ICommandService));
+		const configurationService = this.configurationService;
+		const quickInputService = this.instantiationService.invokeFunction(accessor => accessor.get(IQuickInputService));
 
 		const container = append(this.rootContainer, $('.advayam-titlebar-container'));
 
@@ -987,6 +993,72 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 		// Center Content: Selector dropdowns + Buttons
 		this.centerContent = append(container, $('.advayam-titlebar-center'));
 
+		// Board Selector Dropdown
+		const boardDropdown = append(this.centerContent, $('.advayam-dropdown'));
+		const statusDot = append(boardDropdown, $('span.advayam-status-dot'));
+		const boardLabel = append(boardDropdown, $('span'));
+
+		let isConnected = false;
+		const updateBoardLabel = () => {
+			const board = configurationService.getValue<string>('advayam.board');
+			if (board) {
+				if (isConnected) {
+					boardLabel.innerText = ` ${board} - Connected`;
+					statusDot.style.backgroundColor = '#4cd964';
+					statusDot.style.boxShadow = '0 0 6px #4cd964';
+				} else {
+					boardLabel.innerText = ` ${board} - Disconnected`;
+					statusDot.style.backgroundColor = '#ff3b30';
+					statusDot.style.boxShadow = '0 0 6px #ff3b30';
+				}
+			} else {
+				boardLabel.innerText = ` Select Board`;
+				statusDot.style.backgroundColor = '#888888';
+				statusDot.style.boxShadow = 'none';
+			}
+		};
+		updateBoardLabel();
+		this._register(configurationService.onDidChangeConfiguration(e => {
+			if (e.affectsConfiguration('advayam.board')) {
+				updateBoardLabel();
+			}
+		}));
+
+		const checkConnection = async () => {
+			try {
+				const port = await commandService.executeCommand<string>('advayam.checkConnection');
+				const connected = !!(port && port !== 'No Device');
+				if (isConnected !== connected) {
+					isConnected = connected;
+					updateBoardLabel();
+				}
+			} catch (e) {
+				if (isConnected !== false) {
+					isConnected = false;
+					updateBoardLabel();
+				}
+			}
+		};
+		const connectionInterval = setInterval(checkConnection, 3000);
+		this._register({ dispose: () => clearInterval(connectionInterval) });
+		checkConnection();
+
+		append(boardDropdown, $('span.advayam-dropdown-arrow')).innerText = ' ▼';
+		boardDropdown.addEventListener('click', async () => {
+			const boards = [
+				{ label: 'ESP32DevKit', description: 'ESP32 DevKit V1 - Dual-Core WiFi/BT' },
+				{ label: 'ESP32 S3 DevKit M1', description: 'ESP32-S3 DevKit - Dual-Core AI/USB' },
+				{ label: 'Arduino Uno', description: 'Arduino Uno - ATmega328P' },
+				{ label: 'Arduino Nano', description: 'Arduino Nano - ATmega328P' },
+				{ label: 'ESP31 MicroPython', description: 'ESP31 - MicroPython Firmware' },
+				{ label: 'Raspberry Pi Pico', description: 'Raspberry Pi Pico - RP2040' }
+			];
+			const selected = await quickInputService.pick(boards, { placeHolder: 'Select an Advayam board' });
+			if (selected) {
+				await configurationService.updateValue('advayam.board', selected.label);
+			}
+		});
+
 		// Actions Container
 		const actionsContainer = append(this.centerContent, $('.advayam-actions-container'));
 		
@@ -995,7 +1067,7 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 		const buildIcon = append(buildBtn, $('img.advayam-btn-icon')) as HTMLImageElement;
 		buildIcon.src = FileAccess.asBrowserUri('vs/workbench/contrib/advayam/browser/media/build.png').toString(true);
 		buildBtn.addEventListener('click', () => {
-			console.log('Build clicked');
+			commandService.executeCommand('advayam.build');
 		});
 
 		const uploadBtn = append(actionsContainer, $('.advayam-btn.advayam-btn-solid'));
@@ -1003,7 +1075,7 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 		const uploadIcon = append(uploadBtn, $('img.advayam-btn-icon')) as HTMLImageElement;
 		uploadIcon.src = FileAccess.asBrowserUri('vs/workbench/contrib/advayam/browser/media/upload.png').toString(true);
 		uploadBtn.addEventListener('click', () => {
-			console.log('Upload clicked');
+			commandService.executeCommand('advayam.upload');
 		});
 
 		const monitorBtn = append(actionsContainer, $('.advayam-btn.advayam-btn-solid'));
@@ -1011,17 +1083,124 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 		const monitorIcon = append(monitorBtn, $('img.advayam-btn-icon')) as HTMLImageElement;
 		monitorIcon.src = FileAccess.asBrowserUri('vs/workbench/contrib/advayam/browser/media/computer.png').toString(true);
 		monitorBtn.addEventListener('click', () => {
-			console.log('Monitor clicked');
+			commandService.executeCommand('advayam.monitor');
 		});
 
 		// Dynamically show/hide board dropdown and build actions based on workspace open state
 		const updateVisibility = () => {
 			const hasWorkspace = workspaceContextService.getWorkbenchState() !== WorkbenchState.EMPTY;
+			boardDropdown.style.display = hasWorkspace ? 'flex' : 'none';
 			actionsContainer.style.display = hasWorkspace ? 'flex' : 'none';
 		};
 		updateVisibility();
-		this._register(workspaceContextService.onDidChangeWorkspaceFolders(() => updateVisibility()));
-		this._register(workspaceContextService.onDidChangeWorkbenchState(() => updateVisibility()));
+		
+		this._register(workspaceContextService.onDidChangeWorkspaceFolders(() => {
+			updateVisibility();
+			this.syncBoardFromWorkspaceFiles();
+		}));
+		this._register(workspaceContextService.onDidChangeWorkbenchState(() => {
+			updateVisibility();
+			this.syncBoardFromWorkspaceFiles();
+		}));
+
+		this.syncBoardFromWorkspaceFiles();
+
+		const fileService = this.instantiationService.invokeFunction(accessor => accessor.get(IFileService));
+		this._register(fileService.onDidFilesChange(e => {
+			const folders = workspaceContextService.getWorkspace().folders;
+			if (folders.length > 0) {
+				const folder = folders[0];
+				const platformioUri = joinPath(folder.uri, 'platformio.ini');
+				const advayamUri = joinPath(folder.uri, 'advayam.ini');
+				if (e.contains(platformioUri) || e.contains(advayamUri)) {
+					this.syncBoardFromWorkspaceFiles();
+				}
+			}
+		}));
+	}
+
+	private async syncBoardFromWorkspaceFiles(): Promise<void> {
+		const workspaceContextService = this.instantiationService.invokeFunction(accessor => accessor.get(IWorkspaceContextService));
+		const fileService = this.instantiationService.invokeFunction(accessor => accessor.get(IFileService));
+
+		if (workspaceContextService.getWorkbenchState() === WorkbenchState.EMPTY) {
+			return;
+		}
+
+		const folders = workspaceContextService.getWorkspace().folders;
+		if (folders.length === 0) {
+			return;
+		}
+
+		const folder = folders[0];
+
+		// Check platformio.ini first
+		const platformioUri = joinPath(folder.uri, 'platformio.ini');
+		try {
+			if (await fileService.exists(platformioUri)) {
+				const content = await fileService.readFile(platformioUri);
+				const contentStr = content.value.toString();
+				const boardMatch = contentStr.match(/board\s*=\s*(.+)/);
+				if (boardMatch) {
+					const rawBoard = boardMatch[1].trim();
+					const mapped = this.mapRawBoardToDisplayName(rawBoard);
+					if (mapped) {
+						const currentBoard = this.configurationService.getValue<string>('advayam.board');
+						if (currentBoard !== mapped) {
+							await this.configurationService.updateValue('advayam.board', mapped);
+						}
+						return;
+					}
+				}
+			}
+		} catch (e) {
+			// ignore
+		}
+
+		// Fallback to advayam.ini
+		const advayamUri = joinPath(folder.uri, 'advayam.ini');
+		try {
+			if (await fileService.exists(advayamUri)) {
+				const content = await fileService.readFile(advayamUri);
+				const contentStr = content.value.toString();
+				const boardMatch = contentStr.match(/board_type\s*=\s*(.+)/);
+				if (boardMatch) {
+					const rawBoard = boardMatch[1].trim();
+					const mapped = this.mapRawBoardToDisplayName(rawBoard);
+					if (mapped) {
+						const currentBoard = this.configurationService.getValue<string>('advayam.board');
+						if (currentBoard !== mapped) {
+							await this.configurationService.updateValue('advayam.board', mapped);
+						}
+					}
+				}
+			}
+		} catch (e) {
+			// ignore
+		}
+	}
+
+	private mapRawBoardToDisplayName(raw: string): string | null {
+		const norm = raw.toLowerCase().trim();
+		if (norm === 'esp32dev' || norm === 'esp32devkit') {
+			return 'ESP32DevKit';
+		}
+		if (norm === 'esp32-s3-devkitm-1' || norm === 'esp32s3devkitm1') {
+			return 'ESP32 S3 DevKit M1';
+		}
+		if (norm === 'uno' || norm === 'arduino uno') {
+			return 'Arduino Uno';
+		}
+		if (norm === 'nano' || norm === 'arduino nano') {
+			return 'Arduino Nano';
+		}
+		if (norm === 'esp32micro' || norm === 'esp31 micropython' || norm === 'esp31') {
+			return 'ESP31 MicroPython';
+		}
+		if (norm === 'pico' || norm === 'raspberry pi pico') {
+			return 'Raspberry Pi Pico';
+		}
+		return null;
 	}
 
 	toJSON(): object {

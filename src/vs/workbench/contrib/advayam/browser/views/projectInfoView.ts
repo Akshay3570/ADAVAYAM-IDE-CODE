@@ -23,19 +23,16 @@ import { IQuickInputService } from '../../../../../platform/quickinput/common/qu
 import { INotificationService } from '../../../../../platform/notification/common/notification.js';
 import { URI } from '../../../../../base/common/uri.js';
 import { VSBuffer } from '../../../../../base/common/buffer.js';
+import { joinPath } from '../../../../../base/common/resources.js';
 import { append, $ } from '../../../../../base/browser/dom.js';
 import { createPlatformIOIni } from '../advayamBoards.js';
-import { AdvayamBuildStatus, advayamBuildStatusStore } from '../advayamBuildStatus.js';
 
 // 1. Project Info View Pane
 export class ProjectInfoView extends ViewPane {
     static readonly ID = 'advayam.projectInfoView';
     static readonly TITLE = 'Project Info';
 
-    private projectNameEl!: HTMLElement;
-    private projectLocEl!: HTMLElement;
-    private projectFrameworkEl!: HTMLElement;
-    private projectBuildEl!: HTMLElement;
+    private containerEl!: HTMLElement;
 
     constructor(
         options: IViewletViewOptions,
@@ -49,91 +46,94 @@ export class ProjectInfoView extends ViewPane {
         @IOpenerService openerService: IOpenerService,
         @IHoverService hoverService: IHoverService,
         @IWorkspaceContextService private readonly workspaceContextService: IWorkspaceContextService,
-        @ILabelService private readonly labelService: ILabelService
+        @IFileService private readonly fileService: IFileService
     ) {
         super(options, keybindingService, contextMenuService, configurationService, contextKeyService, viewDescriptorService, instantiationService, openerService, themeService, hoverService);
 
         this._register(this.workspaceContextService.onDidChangeWorkspaceFolders(() => this.updateUI()));
         this._register(this.workspaceContextService.onDidChangeWorkbenchState(() => this.updateUI()));
-        this._register(advayamBuildStatusStore.onDidChangeStatus(() => this.updateUI()));
+        this._register(this.fileService.onDidFilesChange(e => {
+            const workspace = this.workspaceContextService.getWorkspace();
+            if (workspace.folders.length > 0) {
+                const folder = workspace.folders[0];
+                const advayamIniUri = joinPath(folder.uri, 'advayam.ini');
+                if (e.contains(advayamIniUri)) {
+                    this.updateUI();
+                }
+            }
+        }));
     }
 
     protected override renderBody(container: HTMLElement): void {
         super.renderBody(container);
 
-        const pane = append(container, $('.project-info-pane'));
-
-        // Name
-        const nameItem = append(pane, $('.project-info-item'));
-        const nameLabel = append(nameItem, $('.project-info-label'));
-        nameLabel.innerText = 'Project Name';
-        this.projectNameEl = append(nameItem, $('.project-info-val'));
-
-        // Location
-        const locItem = append(pane, $('.project-info-item'));
-        const locLabel = append(locItem, $('.project-info-label'));
-        locLabel.innerText = 'Location';
-        this.projectLocEl = append(nameItem, $('.project-info-val'));
-        this.projectLocEl.className = 'project-info-val';
-        locItem.appendChild(this.projectLocEl);
-
-        // Framework
-        const frameworkItem = append(pane, $('.project-info-item'));
-        const frameworkLabel = append(frameworkItem, $('.project-info-label'));
-        frameworkLabel.innerText = 'Framework';
-        this.projectFrameworkEl = append(frameworkItem, $('.project-info-val'));
-
-        // Last Build
-        const buildItem = append(pane, $('.project-info-item'));
-        const buildLabel = append(buildItem, $('.project-info-label'));
-        buildLabel.innerText = 'Last Build';
-        this.projectBuildEl = append(buildItem, $('.project-info-val.project-info-val-build'));
-
+        this.containerEl = append(container, $('.project-info-pane'));
         this.updateUI();
     }
 
-    private updateUI(): void {
-        if (!this.projectNameEl) {
+    private async updateUI(): Promise<void> {
+        if (!this.containerEl) {
             return;
         }
 
         const workspace = this.workspaceContextService.getWorkspace();
         const hasWorkspace = workspace.folders.length > 0;
 
-        if (hasWorkspace) {
-            const folder = workspace.folders[0];
-            this.projectNameEl.innerText = folder.name;
-            const path = this.labelService.getUriLabel(folder.uri, { relative: false });
-            this.projectLocEl.innerText = path;
-            this.projectLocEl.title = path;
-            this.projectFrameworkEl.innerText = 'Arduino';
-            this.renderBuildStatus(advayamBuildStatusStore.getStatus(), folder.uri);
-        } else {
-            this.projectNameEl.innerText = 'No Open Project';
-            this.projectLocEl.innerText = 'N/A';
-            this.projectFrameworkEl.innerText = 'N/A';
-            this.projectBuildEl.innerText = 'N/A';
+        if (!hasWorkspace) {
+            this.containerEl.textContent = '';
+            const emptyEl = append(this.containerEl, $('.project-info-empty'));
+            emptyEl.innerText = 'No Open Project';
+            return;
+        }
+
+        const folder = workspace.folders[0];
+        const advayamIniUri = joinPath(folder.uri, 'advayam.ini');
+
+        try {
+            if (await this.fileService.exists(advayamIniUri)) {
+                const fileContent = await this.fileService.readFile(advayamIniUri);
+                const contentStr = fileContent.value.toString();
+                const records = this.parseIni(contentStr);
+
+                this.containerEl.textContent = '';
+                for (const [key, val] of Object.entries(records)) {
+                    const item = append(this.containerEl, $('.project-info-item'));
+                    const label = append(item, $('.project-info-label'));
+                    label.innerText = key.replace(/_/g, ' ').toUpperCase();
+                    
+                    const valEl = append(item, $('.project-info-val'));
+                    valEl.innerText = val;
+                }
+            } else {
+                this.containerEl.textContent = '';
+                const emptyEl = append(this.containerEl, $('.project-info-empty'));
+                emptyEl.innerText = 'advayam.ini not found';
+            }
+        } catch (e) {
+            this.containerEl.textContent = '';
+            const errorEl = append(this.containerEl, $('.project-info-empty'));
+            errorEl.innerText = 'Error loading project info';
         }
     }
 
-    private renderBuildStatus(status: AdvayamBuildStatus, workspaceUri: URI): void {
-        const appliesToWorkspace = !status.workspaceUri || status.workspaceUri.toString() === workspaceUri.toString();
-        this.projectBuildEl.style.color = '';
-        this.projectBuildEl.title = '';
-
-        if (!appliesToWorkspace || status.state === 'idle') {
-            this.projectBuildEl.innerText = 'Not built yet';
-            return;
+    private parseIni(content: string): Record<string, string> {
+        const result: Record<string, string> = {};
+        const lines = content.split(/\r?\n/);
+        for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed || trimmed.startsWith(';') || trimmed.startsWith('#') || trimmed.startsWith('[')) {
+                continue;
+            }
+            const idx = trimmed.indexOf('=');
+            if (idx !== -1) {
+                const key = trimmed.substring(0, idx).trim();
+                const val = trimmed.substring(idx + 1).trim();
+                if (key) {
+                    result[key] = val;
+                }
+            }
         }
-
-        if (status.state === 'running') {
-            this.projectBuildEl.innerText = 'Running';
-            return;
-        }
-
-        this.projectBuildEl.innerText = status.state === 'success' ? 'Success' : 'Failed';
-        this.projectBuildEl.style.color = status.state === 'success' ? '#4cd964' : '#f14c4c';
-        this.projectBuildEl.title = status.completedAt ? `Last Build: ${status.completedAt.toLocaleString()}` : '';
+        return result;
     }
 }
 

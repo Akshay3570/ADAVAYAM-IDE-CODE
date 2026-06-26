@@ -22,6 +22,9 @@
 		}
 	],
 	"iconDefinitions": {
+		"_advayam": {
+			"iconPath": "../../advayam-extension/media/advayam.svg"
+		},
 		"_R_light": {
 			"fontCharacter": "\\E001",
 			"fontColor": "#498ba7"
@@ -1796,6 +1799,7 @@
 		"ds_store": "_ignored"
 	},
 	"fileNames": {
+		"advayam.ini": "_advayam",
 		"mix": "_hex",
 		"karma.conf.js": "_karma",
 		"karma.conf.cjs": "_karma",
@@ -2310,6 +2314,7 @@
 			"skill": "_markdown_light"
 		},
 		"fileNames": {
+			"advayam.ini": "_advayam",
 			"mix": "_hex_light",
 			"karma.conf.js": "_karma_light",
 			"karma.conf.cjs": "_karma_light",

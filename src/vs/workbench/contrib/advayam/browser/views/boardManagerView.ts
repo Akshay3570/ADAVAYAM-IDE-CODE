@@ -24,6 +24,7 @@ export class BoardManagerView extends ViewPane {
     private container!: HTMLElement;
     private activeCardName!: HTMLElement;
     private activeCardDesc!: HTMLElement;
+    private isConnected: boolean = false;
 
     constructor(
         options: IViewletViewOptions,
@@ -77,6 +78,26 @@ export class BoardManagerView extends ViewPane {
         });
 
         this.updateUI();
+
+        const checkConnection = async () => {
+            try {
+                const port = await this.commandService.executeCommand<string>('advayam.checkConnection');
+                const connected = !!(port && port !== 'No Device');
+                if (this.isConnected !== connected) {
+                    this.isConnected = connected;
+                    this.updateUI();
+                }
+            } catch (e) {
+                if (this.isConnected !== false) {
+                    this.isConnected = false;
+                    this.updateUI();
+                }
+            }
+        };
+
+        const interval = setInterval(checkConnection, 3000);
+        this._register({ dispose: () => clearInterval(interval) });
+        checkConnection();
     }
 
     private updateUI(): void {
@@ -98,6 +119,13 @@ export class BoardManagerView extends ViewPane {
 
         if (badge) {
             badge.style.display = 'block';
+            if (this.isConnected) {
+                badge.innerText = 'Active';
+                badge.classList.remove('disconnected');
+            } else {
+                badge.innerText = 'Disconnected';
+                badge.classList.add('disconnected');
+            }
         }
 
         let boardName = 'ESP32 DevKit V1';

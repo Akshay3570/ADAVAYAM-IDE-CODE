@@ -1,0 +1,127 @@
+{
+  "name": "advayam",
+  "displayName": "advayam-project-wizard",
+  "description": "Advayam-IDE extension",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.120.0"
+  },
+  "publisher": "Advayam",
+  "icon": "media/advayam.png",
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:advayam.clean",
+    "onCommand:advayam.openWizard",
+    "onCommand:advayam.build",
+    "onCommand:advayam.upload",
+    "onCommand:advayam.monitor",
+    "onCommand:advayam.templateLedBlink",
+    "onCommand:advayam.templateWiFiServer",
+    "onCommand:advayam.templateMQTT",
+    "onCommand:advayam.templateDHT11",
+    "onCommand:advayam.templateOLED",
+    "onView:advayamControls"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "advayam.clean",
+        "title": "Clean"
+      },
+      {
+        "command": "advayam.templateLedBlink",
+        "title": "Advayam: Create LED Blink Project"
+      },
+      {
+        "command": "advayam.templateWiFiServer",
+        "title": "Advayam: Create WiFi Web Server"
+      },
+      {
+        "command": "advayam.templateMQTT",
+        "title": "Advayam: Create MQTT Client"
+      },
+      {
+        "command": "advayam.templateDHT11",
+        "title": "Advayam: Create DHT11 Project"
+      },
+      {
+        "command": "advayam.templateOLED",
+        "title": "Advayam: Create OLED Display Project"
+      },
+      {
+        "command": "advayam.openWizard",
+        "title": "Advayam : Open Project Wizard"
+      },
+      {
+        "command": "advayam.build",
+        "title": "Build"
+      },
+      {
+        "command": "advayam.upload",
+        "title": "Upload"
+      },
+      {
+        "command": "advayam.monitor",
+        "title": "Advayam Monitor",
+        "icon": "$(terminal)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "advayam.build",
+          "group": "navigation",
+          "when": "true"
+        },
+        {
+          "command": "advayam.upload",
+          "group": "navigation",
+          "when": "true"
+        },
+        {
+          "command": "advayam.monitor",
+          "when": "view == advayamControls",
+          "group": "navigation"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "advayam",
+          "title": "Advayam",
+          "icon": "media/advayam.svg"
+        }
+      ]
+    },
+    "views": {
+      "advayam": [
+        {
+          "id": "advayamControls",
+          "name": "Control Bar"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.120.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.3"
+  },
+  "dependencies": {
+    "port": "^0.8.1",
+    "serial": "^0.0.9",
+    "serialport": "^13.0.0"
+  }
+}

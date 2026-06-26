@@ -397,6 +397,12 @@
     text-transform: uppercase;
 }
 
+.board-manager-card-badge.disconnected {
+    background-color: rgba(255, 59, 48, 0.1);
+    color: #ff3b30;
+    border: 1px solid rgba(255, 59, 48, 0.2);
+}
+
 .board-manager-search {
     background-color: #181818;
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -477,13 +483,23 @@
     background-color: rgba(37, 99, 235, 0.05);
 }
 
-/* 5. Custom Auxiliary (Right) Sidebar views */
 .project-info-pane {
     display: flex;
     flex-direction: column;
     padding: 14px;
     gap: 8px;
     font-size: 11px;
+    background-color: #0f0f0f;
+    overflow-y: auto;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.project-info-empty {
+    color: #666666;
+    font-style: italic;
+    text-align: center;
+    padding: 10px;
 }
 
 .project-info-item {
@@ -624,6 +640,9 @@
 }
 .vs .project-info-val, .hc-light .project-info-val {
     color: #333333;
+}
+.vs .project-info-pane, .hc-light .project-info-pane {
+    background-color: #f8f8f8;
 }
 .vs .quick-action-btn, .hc-light .quick-action-btn {
     background-color: #ffffff;

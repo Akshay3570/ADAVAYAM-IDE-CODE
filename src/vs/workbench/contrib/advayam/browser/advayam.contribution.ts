@@ -160,6 +160,7 @@ import { BoardManagerView } from './views/boardManagerView.js';
 import { BoardDetailsView } from './views/boardDetailsView.js';
 import { ProjectInfoView, QuickActionsView, RecentProjectsView } from './views/projectInfoView.js';
 
+import { WorkspaceFolderCountContext } from '../../../common/contextkeys.js';
 import './media/advayamWorkbench.css';
 import './advayamMenuContribution.js';
 
@@ -256,6 +257,14 @@ Registry.as<IViewsRegistry>(ViewExtensions.ViewsRegistry).registerViews([
 		canMoveView: true
 	},
 	{
+		id: ProjectInfoView.ID,
+		name: localize2('advayam.projectInfo', 'Project Info'),
+		ctorDescriptor: new SyncDescriptor(ProjectInfoView),
+		canToggleVisibility: true,
+		canMoveView: true,
+		when: WorkspaceFolderCountContext.notEqualsTo('0')
+	},
+	{
 		id: BoardDetailsView.ID,
 		name: localize2('advayam.boardDetails', 'Board Details'),
 		ctorDescriptor: new SyncDescriptor(BoardDetailsView),
@@ -274,13 +283,6 @@ const PROJECT_INFO_CONTAINER = Registry.as<IViewContainersRegistry>(ViewExtensio
 }, ViewContainerLocation.AuxiliaryBar);
 
 Registry.as<IViewsRegistry>(ViewExtensions.ViewsRegistry).registerViews([
-    {
-        id: ProjectInfoView.ID,
-        name: localize2('advayam.projectInfo', 'Project Info'),
-        ctorDescriptor: new SyncDescriptor(ProjectInfoView),
-        canToggleVisibility: true,
-        canMoveView: true
-    },
     {
         id: QuickActionsView.ID,
         name: localize2('advayam.quickActions', 'Quick Actions'),
