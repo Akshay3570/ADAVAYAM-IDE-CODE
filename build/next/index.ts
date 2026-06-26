@@ -292,6 +292,8 @@ const desktopResourcePatterns = [
 	'vs/workbench/services/extensionManagement/common/media/*.png',
 	'vs/workbench/browser/parts/editor/media/*.png',
 	'vs/workbench/contrib/debug/browser/media/*.png',
+	'vs/workbench/contrib/advayam/browser/media/*.png',
+	'vs/workbench/contrib/advayam/browser/media/*.svg',
 
 	// Sessions - built-in prompts and skills
 	'vs/sessions/prompts/*.prompt.md',
@@ -351,6 +353,8 @@ const serverWebResourcePatterns = [
 	'vs/workbench/contrib/extensions/browser/media/*.png',
 	'vs/workbench/services/extensionManagement/common/media/*.svg',
 	'vs/workbench/services/extensionManagement/common/media/*.png',
+	'vs/workbench/contrib/advayam/browser/media/*.png',
+	'vs/workbench/contrib/advayam/browser/media/*.svg',
 ];
 
 // Resources for standalone web target (browser-only, no server)
@@ -378,6 +382,8 @@ const webResourcePatterns = [
 	'vs/workbench/contrib/extensions/browser/media/*.png',
 	'vs/workbench/services/extensionManagement/common/media/*.svg',
 	'vs/workbench/services/extensionManagement/common/media/*.png',
+	'vs/workbench/contrib/advayam/browser/media/*.png',
+	'vs/workbench/contrib/advayam/browser/media/*.svg',
 ];
 
 /**

@@ -14,6 +14,7 @@ import { IFileService } from '../../../../platform/files/common/files.js';
 import { IFileDialogService } from '../../../../platform/dialogs/common/dialogs.js';
 import { IQuickInputService } from '../../../../platform/quickinput/common/quickInput.js';
 import { INotificationService } from '../../../../platform/notification/common/notification.js';
+import { ICommandService } from '../../../../platform/commands/common/commands.js';
 import { VSBuffer } from '../../../../base/common/buffer.js';
 import { ADVAYAM_BOARDS, createPlatformIOIni } from './advayamBoards.js';
 import { createTrustedTypesPolicy } from '../../../../base/browser/trustedTypes.js';
@@ -45,7 +46,8 @@ export class AdvayamHomeEditor extends EditorPane {
 		@IFileService private readonly fileService: IFileService,
 		@IFileDialogService private readonly fileDialogService: IFileDialogService,
 		@IQuickInputService private readonly quickInputService: IQuickInputService,
-		@INotificationService private readonly notificationService: INotificationService
+		@INotificationService private readonly notificationService: INotificationService,
+		@ICommandService private readonly commandService: ICommandService
 	) {
 		super(AdvayamHomeEditor.ID, group, telemetryService, themeService, storageService);
 	}
@@ -335,7 +337,9 @@ export class AdvayamHomeEditor extends EditorPane {
 		// Event listeners
 		this.prevBtnEl.addEventListener('click', () => this.slidePrev());
 		this.nextBtnEl.addEventListener('click', () => this.slideNext());
-		getStartedBtn.addEventListener('click', () => this.createNewProject());
+		getStartedBtn.addEventListener('click', () => {
+			this.commandService.executeCommand('advayam.openWizard');
+		});
 	}
 
 	private slidePrev(): void {
@@ -409,7 +413,7 @@ export class AdvayamHomeEditor extends EditorPane {
 		}
 	}
 
-	private async createNewProject(): Promise<void> {
+	public async createNewProject(): Promise<void> {
 		let board = this.configurationService.getValue<string>('advayam.board');
 		if (!board) {
 			const boards = ADVAYAM_BOARDS.map(board => ({ label: board.id, description: board.description }));
