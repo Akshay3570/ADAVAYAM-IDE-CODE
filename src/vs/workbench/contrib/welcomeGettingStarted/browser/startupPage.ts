@@ -227,22 +227,50 @@ export class StartupPageRunnerContribution extends Disposable implements IWorkbe
 		}
 	}
 
-	private async openGettingStarted(showTelemetryNotice?: boolean) {
+	// private async openGettingStarted(showTelemetryNotice?: boolean) {
+	// 	const editor = this.editorService.activeEditor;
+
+	// 	// Ensure that the welcome editor won't get opened more than once
+	// 	if (editor?.typeId === AdvayamHomeInput.ID || this.editorService.editors.some(e => e.typeId === AdvayamHomeInput.ID)) {
+	// 		return;
+	// 	}
+
+	// 	this.editorService.openEditor({
+	// 		resource: AdvayamHomeInput.RESOURCE,
+	// 		options: {
+	// 			index: editor ? 0 : undefined,
+	// 			pinned: false,
+	// 			preserveFocus: this.shouldPreserveFocus()
+	// 		},
+	// 	});
+	// }
+
+		private async openGettingStarted(showTelemetryNotice?: boolean) {
 		const editor = this.editorService.activeEditor;
 
-		// Ensure that the welcome editor won't get opened more than once
-		if (editor?.typeId === AdvayamHomeInput.ID || this.editorService.editors.some(e => e.typeId === AdvayamHomeInput.ID)) {
-			return;
-		}
+		// Check if the Advayam welcome page has already been shown
+		const welcomeShown = this.storageService.getBoolean('advayam.welcomePageShown', StorageScope.APPLICATION, false);
 
-		this.editorService.openEditor({
-			resource: AdvayamHomeInput.RESOURCE,
-			options: {
-				index: editor ? 0 : undefined,
-				pinned: false,
-				preserveFocus: this.shouldPreserveFocus()
-			},
-		});
+		if (!welcomeShown) {
+			// First-time run: mark as shown globally and open the welcome editor
+			this.storageService.store('advayam.welcomePageShown', true, StorageScope.APPLICATION, StorageTarget.USER);
+
+			if (editor?.typeId === AdvayamHomeInput.ID || this.editorService.editors.some(e => e.typeId === AdvayamHomeInput.ID)) {
+				return;
+			}
+
+			await this.editorService.openEditor({
+				resource: AdvayamHomeInput.RESOURCE,
+				options: {
+					index: editor ? 0 : undefined,
+					pinned: false,
+					preserveFocus: this.shouldPreserveFocus()
+				},
+			});
+		} else {
+			// Subsequent runs / new windows: open the Advayam Project Wizard instead
+			await this.commandService.executeCommand('advayam.openWizard');
+		}
 	}
 
 	private shouldPreserveFocus(): boolean {

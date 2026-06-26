@@ -2,7 +2,7 @@ console.log('ADVAYAM LOADED');
 
 import { CommandsRegistry } from '../../../../platform/commands/common/commands.js';
 import { MenuRegistry, MenuId } from '../../../../platform/actions/common/actions.js';
-import { IQuickInputService } from '../../../../platform/quickinput/common/quickInput.js';
+// import { IQuickInputService } from '../../../../platform/quickinput/common/quickInput.js';
 import { IConfigurationService } from '../../../../platform/configuration/common/configuration.js';
 import { IFileService } from '../../../../platform/files/common/files.js';
 import { INotificationService } from '../../../../platform/notification/common/notification.js';
@@ -12,45 +12,10 @@ import { IPathService } from '../../../services/path/common/pathService.js';
 import { joinPath } from '../../../../base/common/resources.js';
 import { detectPlatformIOExecutable, getDetectedPlatformIOExecutable } from './advayamPlatformIO.js';
 import { advayamBuildStatusStore } from './advayamBuildStatus.js';
-import { ADVAYAM_BOARDS } from './advayamBoards.js';
+// import { ADVAYAM_BOARDS } from './advayamBoards.js';
 
 
-CommandsRegistry.registerCommand(
-    'advayam.selectBoard',
-    async accessor => {
 
-        const quickInputService =
-            accessor.get(IQuickInputService);
-
-        const configurationService =
-            accessor.get(IConfigurationService);
-
-        const selectedBoard =
-            await quickInputService.pick(
-                ADVAYAM_BOARDS.map(board => ({
-                    label: board.id,
-                    description: board.description
-                })),
-                {
-                    placeHolder: 'Select an Advayam board'
-                }
-            );
-
-        if (!selectedBoard) {
-            return;
-        }
-
-        await configurationService.updateValue(
-            'advayam.board',
-            selectedBoard.label
-        );
-
-        console.log(
-            'Saved board:',
-            selectedBoard.label
-        );
-    }
-);
 
 CommandsRegistry.registerCommand(
     'advayam.showBoard',
@@ -136,15 +101,7 @@ CommandsRegistry.registerCommand(
     }
 );
 
-MenuRegistry.appendMenuItem(
-    MenuId.CommandPalette,
-    {
-        command: {
-            id: 'advayam.selectBoard',
-            title: 'Advayam: Select Board'
-        }
-    }
-);
+
 
 MenuRegistry.appendMenuItem(
     MenuId.CommandPalette,

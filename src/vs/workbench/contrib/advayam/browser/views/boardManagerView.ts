@@ -60,8 +60,6 @@ export class BoardManagerView extends ViewPane {
 
         // Board Card
         const card = append(this.container, $('.board-manager-card'));
-        card.style.cursor = 'pointer';
-        card.title = 'Click to change board';
         
         const img = append(card, $('.board-manager-card-img'));
         img.innerText = '📟';
@@ -72,10 +70,6 @@ export class BoardManagerView extends ViewPane {
         
         const badge = append(info, $('.board-manager-card-badge'));
         badge.innerText = 'Active';
-
-        card.addEventListener('click', () => {
-            this.commandService.executeCommand('advayam.selectBoard');
-        });
 
         this.updateUI();
 
