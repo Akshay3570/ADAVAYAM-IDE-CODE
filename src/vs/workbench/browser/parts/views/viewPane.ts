@@ -392,6 +392,7 @@ export abstract class ViewPane extends Pane implements IView {
 		super({ ...options, ...{ orientation: viewDescriptorService.getViewLocationById(options.id) === ViewContainerLocation.Panel ? Orientation.HORIZONTAL : Orientation.VERTICAL } });
 
 		this.id = options.id;
+		this.element.id = this.id;
 		this._title = options.title;
 		this._titleDescription = options.titleDescription;
 		this._singleViewPaneContainerTitle = options.singleViewPaneContainerTitle;

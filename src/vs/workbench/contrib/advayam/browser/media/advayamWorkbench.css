@@ -787,3 +787,33 @@
     background-color: rgba(255, 255, 255, 0.9);
 }
 
+[id="workbench.view.extension.advayam"],
+[id="workbench.view.extension.advayam"] .composite.header,
+[id="workbench.view.extension.advayam"] .composite.content,
+#advayamControls,
+#advayamControls .pane-body,
+#advayamControls .monaco-list,
+#advayamControls .monaco-list-rows,
+#advayamControls .monaco-scrollable-element {
+    background-color: #0f0f0f !important;
+}
+
+.vs [id="workbench.view.extension.advayam"],
+.vs [id="workbench.view.extension.advayam"] .composite.header,
+.vs [id="workbench.view.extension.advayam"] .composite.content,
+.vs #advayamControls,
+.vs #advayamControls .pane-body,
+.vs #advayamControls .monaco-list,
+.vs #advayamControls .monaco-list-rows,
+.vs #advayamControls .monaco-scrollable-element,
+.hc-light [id="workbench.view.extension.advayam"],
+.hc-light [id="workbench.view.extension.advayam"] .composite.header,
+.hc-light [id="workbench.view.extension.advayam"] .composite.content,
+.hc-light #advayamControls,
+.hc-light #advayamControls .pane-body,
+.hc-light #advayamControls .monaco-list,
+.hc-light #advayamControls .monaco-list-rows,
+.hc-light #advayamControls .monaco-scrollable-element {
+    background-color: #f8f8f8 !important;
+}
+

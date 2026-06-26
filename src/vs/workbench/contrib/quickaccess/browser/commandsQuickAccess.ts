@@ -128,7 +128,48 @@ export class CommandsQuickAccessProvider extends AbstractEditorCommandsQuickAcce
 		return [
 			...this.getCodeEditorCommandPicks(),
 			...this.getGlobalCommandPicks()
-		].map(picks => ({
+		].filter(picks => {
+			const label = (picks.label || '').trim();
+			const category = (picks.commandCategory || '').trim();
+			const commandId = (picks.commandId || '').trim();
+			
+			const normLabel = label.toLowerCase().replace(/\s+/g, ' ');
+			const normCategory = category.toLowerCase().replace(/\s+/g, ' ');
+			const normId = commandId.toLowerCase();
+			
+			// 1. Filter out command categories/names: Chat, Chat Agent Sessions, Chat Debug, Claude Agent, Copilot
+			const isChatCommand = normCategory === 'chat' || normLabel.startsWith('chat: ') || normCategory === 'chat agent sessions' || normLabel.startsWith('chat agent sessions: ');
+			const isChatDebugCommand = normCategory.includes('chat debug') || normLabel.includes('chat debug') || normId.includes('chat.debug') || normId.includes('chatdebug');
+			const isClaudeAgentCommand = normCategory.includes('claude') || normLabel.includes('claude') || normId.includes('claude');
+			const isCopilotCommand = normCategory.includes('copilot') || normLabel.includes('copilot') || normId.includes('copilot');
+			
+			if (isChatCommand || isChatDebugCommand || isClaudeAgentCommand || isCopilotCommand) {
+				return false;
+			}
+
+			// 2. Space-insensitive exact command matches
+			// Remove all spaces to avoid different spacing, colon placement, or minor typos.
+			const compactFullLabel = normLabel.replace(/\s*:\s*/g, ':').replace(/\s+/g, '');
+			
+			const excludedLabelPatterns = [
+				'help:getstartedwithaccessibilityfeatures',
+				'help:getstartedwithaccessiblityfeatures',
+				'help:interactiveeditorplayground',
+				'inlinechat:viewinchat',
+				'view:movepanelviewstosecondarysidebar',
+				'view:movepanelviewstosecondarysidebar',
+				'view:movesecondarysidebarviewstopanel',
+				'view:movesecondarysidebarviewstopanel'
+			];
+
+			for (const pattern of excludedLabelPatterns) {
+				if (compactFullLabel.includes(pattern)) {
+					return false;
+				}
+			}
+			
+			return true;
+		}).map(picks => ({
 			...picks,
 			buttons: [{
 				iconClass: ThemeIcon.asClassName(Codicon.gear),

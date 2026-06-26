@@ -57,7 +57,7 @@ import { IBaseActionViewItemOptions } from '../../../../base/browser/ui/actionba
 import { IHoverDelegate } from '../../../../base/browser/ui/hover/hoverDelegate.js';
 import { CommandsRegistry, ICommandService } from '../../../../platform/commands/common/commands.js';
 import { IFileService } from '../../../../platform/files/common/files.js';
-import { IQuickInputService } from '../../../../platform/quickinput/common/quickInput.js';
+// import { IQuickInputService } from '../../../../platform/quickinput/common/quickInput.js';
 import { joinPath } from '../../../../base/common/resources.js';
 import { safeIntl } from '../../../../base/common/date.js';
 import { IsCompactTitleBarContext, TitleBarVisibleContext } from '../../../common/contextkeys.js';
@@ -981,8 +981,8 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 	private renderAdvayamTitlebar(): void {
 		const workspaceContextService = this.instantiationService.invokeFunction(accessor => accessor.get(IWorkspaceContextService));
 		const commandService = this.instantiationService.invokeFunction(accessor => accessor.get(ICommandService));
-		const configurationService = this.configurationService;
-		const quickInputService = this.instantiationService.invokeFunction(accessor => accessor.get(IQuickInputService));
+		// const configurationService = this.configurationService;
+		// const quickInputService = this.instantiationService.invokeFunction(accessor => accessor.get(IQuickInputService));
 
 		const container = append(this.rootContainer, $('.advayam-titlebar-container'));
 
@@ -993,6 +993,7 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 		// Center Content: Selector dropdowns + Buttons
 		this.centerContent = append(container, $('.advayam-titlebar-center'));
 
+		/*
 		// Board Selector Dropdown
 		const boardDropdown = append(this.centerContent, $('.advayam-dropdown'));
 		const statusDot = append(boardDropdown, $('span.advayam-status-dot'));
@@ -1058,6 +1059,7 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 				await configurationService.updateValue('advayam.board', selected.label);
 			}
 		});
+		*/
 
 		// Actions Container
 		const actionsContainer = append(this.centerContent, $('.advayam-actions-container'));
@@ -1089,7 +1091,7 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 		// Dynamically show/hide board dropdown and build actions based on workspace open state
 		const updateVisibility = () => {
 			const hasWorkspace = workspaceContextService.getWorkbenchState() !== WorkbenchState.EMPTY;
-			boardDropdown.style.display = hasWorkspace ? 'flex' : 'none';
+			// boardDropdown.style.display = hasWorkspace ? 'flex' : 'none';
 			actionsContainer.style.display = hasWorkspace ? 'flex' : 'none';
 		};
 		updateVisibility();

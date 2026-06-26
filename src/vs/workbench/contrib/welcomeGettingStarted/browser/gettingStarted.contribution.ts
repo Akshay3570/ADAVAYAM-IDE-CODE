@@ -7,7 +7,7 @@ import { localize, localize2 } from '../../../../nls.js';
 import { GettingStartedInputSerializer, GettingStartedPage, inWelcomeContext } from './gettingStarted.js';
 import { Registry } from '../../../../platform/registry/common/platform.js';
 import { EditorExtensions, IEditorFactoryRegistry } from '../../../common/editor.js';
-import { MenuId, registerAction2, Action2 } from '../../../../platform/actions/common/actions.js';
+import { registerAction2, Action2, MenuId } from '../../../../platform/actions/common/actions.js';
 import { ServicesAccessor } from '../../../../platform/instantiation/common/instantiation.js';
 import { ContextKeyExpr, IContextKeyService, RawContextKey } from '../../../../platform/contextkey/common/contextkey.js';
 import { IEditorService, SIDE_GROUP } from '../../../services/editor/common/editorService.js';
@@ -20,7 +20,7 @@ import { GettingStartedEditorOptions, GettingStartedInput } from './gettingStart
 import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
 import { ConfigurationScope, Extensions as ConfigurationExtensions, IConfigurationRegistry } from '../../../../platform/configuration/common/configurationRegistry.js';
 import { IConfigurationService } from '../../../../platform/configuration/common/configuration.js';
-import { AdvayamHomeInput } from '../../advayam/browser/advayamHomeInput.js';
+// import { AdvayamHomeInput } from '../../advayam/browser/advayamHomeInput.js';
 import { workbenchConfigurationNodeBase } from '../../../common/configuration.js';
 import { CommandsRegistry, ICommandService } from '../../../../platform/commands/common/commands.js';
 import { IQuickInputService, IQuickPickItem } from '../../../../platform/quickinput/common/quickInput.js';
@@ -42,7 +42,7 @@ registerAction2(class extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.openWalkthrough',
-			title: localize2('miWelcome', 'Welcome'),
+			title: localize2('miWelcome', 'Advayam Wizard'),
 			category: Categories.Help,
 			f1: true,
 			menu: {
@@ -70,47 +70,46 @@ registerAction2(class extends Action2 {
 		const inactive = typeof optionsOrToSide === 'object' ? optionsOrToSide.inactive : false;
 		const activeEditor = editorService.activeEditor;
 
-		// If no specific walkthrough is requested and agent sessions welcome is preferred, open that instead
-		if (!walkthroughID && !chatEntitlementService.sentiment.hidden && configurationService.getValue<string>('workbench.startupEditor') === 'agentSessionsWelcomePage') {
-			commandService.executeCommand(AgentSessionsWelcomePage.COMMAND_ID);
-			return;
-		} else {
-			if (walkthroughID) {
-				const selectedCategory = typeof walkthroughID === 'string' ? walkthroughID : walkthroughID.category;
-				let selectedStep: string | undefined;
-				if (typeof walkthroughID === 'object' && 'category' in walkthroughID && 'step' in walkthroughID) {
-					selectedStep = `${walkthroughID.category}#${walkthroughID.step}`;
-				} else {
-					selectedStep = undefined;
-				}
+		const isWalkthroughID = (id: any): id is string | { category: string; step: string } => {
+			return typeof id === 'string' || (typeof id === 'object' && id !== null && 'category' in id);
+		};
 
-				// If the walkthrough is already open just reveal the step
-				if (selectedStep && activeEditor instanceof GettingStartedInput && activeEditor.selectedCategory === selectedCategory) {
-					activeEditor.showWelcome = false;
-					commandService.executeCommand('walkthroughs.selectStep', selectedStep);
-					return;
-				}
-
-				let options: GettingStartedEditorOptions;
-				if (selectedCategory) {
-					// Otherwise open the walkthrough editor with the selected category and step
-					options = { selectedCategory, selectedStep, showWelcome: false, preserveFocus: toSide ?? false, inactive };
-				} else {
-					// Open Welcome page
-					options = { selectedCategory, selectedStep, showWelcome: true, preserveFocus: toSide ?? false, inactive };
-				}
-				editorService.openEditor({
-					resource: GettingStartedInput.RESOURCE,
-					options
-				}, toSide ? SIDE_GROUP : undefined);
-
+		if (!isWalkthroughID(walkthroughID)) {
+			if (!chatEntitlementService.sentiment.hidden && configurationService.getValue<string>('workbench.startupEditor') === 'agentSessionsWelcomePage') {
+				commandService.executeCommand(AgentSessionsWelcomePage.COMMAND_ID);
 			} else {
-				editorService.openEditor({
-					resource: AdvayamHomeInput.RESOURCE,
-					options: { preserveFocus: toSide ?? false, inactive }
-				}, toSide ? SIDE_GROUP : undefined);
+				commandService.executeCommand('advayam.openWizard');
 			}
+			return;
 		}
+
+		const selectedCategory = typeof walkthroughID === 'string' ? walkthroughID : walkthroughID.category;
+		let selectedStep: string | undefined;
+		if (typeof walkthroughID === 'object' && 'category' in walkthroughID && 'step' in walkthroughID) {
+			selectedStep = `${walkthroughID.category}#${walkthroughID.step}`;
+		} else {
+			selectedStep = undefined;
+		}
+
+		// If the walkthrough is already open just reveal the step
+		if (selectedStep && activeEditor instanceof GettingStartedInput && activeEditor.selectedCategory === selectedCategory) {
+			activeEditor.showWelcome = false;
+			commandService.executeCommand('walkthroughs.selectStep', selectedStep);
+			return;
+		}
+
+		let options: GettingStartedEditorOptions;
+		if (selectedCategory) {
+			// Otherwise open the walkthrough editor with the selected category and step
+			options = { selectedCategory, selectedStep, showWelcome: false, preserveFocus: toSide ?? false, inactive };
+		} else {
+			// Open Welcome page
+			options = { selectedCategory, selectedStep, showWelcome: true, preserveFocus: toSide ?? false, inactive };
+		}
+		editorService.openEditor({
+			resource: GettingStartedInput.RESOURCE,
+			options
+		}, toSide ? SIDE_GROUP : undefined);
 	}
 });
 
@@ -205,11 +204,11 @@ registerAction2(class extends Action2 {
 			title: localize2('welcome.showAllWalkthroughs', 'Open Walkthrough...'),
 			category,
 			f1: true,
-			menu: {
+			/* menu: {
 				id: MenuId.MenubarHelpMenu,
 				group: '1_welcome',
 				order: 3,
-			},
+			}, */
 		});
 	}
 

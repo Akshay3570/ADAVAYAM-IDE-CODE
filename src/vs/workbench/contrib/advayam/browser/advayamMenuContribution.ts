@@ -1,17 +1,18 @@
 import { ContextKeyExpr } from '../../../../platform/contextkey/common/contextkey.js';
 import { IConfigurationService } from '../../../../platform/configuration/common/configuration.js';
-import { localize } from '../../../../nls.js';
 import { MenuId, MenuRegistry } from '../../../../platform/actions/common/actions.js';
 import { CommandsRegistry } from '../../../../platform/commands/common/commands.js';
 
 export const MenubarChangePortMenu = new MenuId('MenubarChangePortMenu');
 
+/*
 MenuRegistry.appendMenuItem(MenuId.MenubarSelectionMenu, {
 	submenu: MenubarChangePortMenu,
 	title: localize('changePort', 'Change Port'),
 	group: '1_basic',
 	order: 0
 });
+*/
 
 const ports = [
 	'COM1',

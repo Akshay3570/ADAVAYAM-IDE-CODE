@@ -317,12 +317,12 @@ class GetStartedWithAccessibilityFeatures extends Action2 {
 			category: Categories.Help,
 			f1: true,
 			precondition: IsSessionsWindowContext.negate(),
-			menu: {
+			/* menu: {
 				id: MenuId.MenubarHelpMenu,
 				group: '1_welcome',
 				order: 6,
 				when: IsSessionsWindowContext.negate()
-			}
+			} */
 		});
 	}
 	run(accessor: ServicesAccessor): void {

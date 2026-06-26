@@ -700,7 +700,7 @@ abstract class AbstractTreeView extends Disposable implements ITreeView {
 
 		const widgetAriaLabel = this._title;
 
-		this.tree = this.treeDisposables.add(this.instantiationService.createInstance(Tree, this.id, this.treeContainer!, new TreeViewDelegate(), [renderer],
+		this.tree = this.treeDisposables.add(this.instantiationService.createInstance(Tree, this.id, this.treeContainer!, new TreeViewDelegate(this.id), [renderer],
 			dataSource, {
 			identityProvider: new TreeViewIdentityProvider(),
 			accessibilityProvider: {
@@ -1166,7 +1166,12 @@ class TreeViewIdentityProvider implements IIdentityProvider<ITreeItem> {
 
 class TreeViewDelegate implements IListVirtualDelegate<ITreeItem> {
 
+	constructor(private readonly viewId?: string) { }
+
 	getHeight(element: ITreeItem): number {
+		if (this.viewId === 'advayamControls') {
+			return 28;
+		}
 		return TreeRenderer.ITEM_HEIGHT;
 	}
 
