@@ -12,6 +12,7 @@
     "Other"
   ],
   "activationEvents": [
+    "onCommand:advayam.checkConnection",
     "onCommand:advayam.clean",
     "onCommand:advayam.openWizard",
     "onCommand:advayam.build",

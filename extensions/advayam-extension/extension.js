@@ -718,7 +718,121 @@ context.subscriptions.push(
 
     context.subscriptions.push(
         openPlatformioCmd
-);
+    );
+
+    function isUsbPort(p) {
+        const pnpId = p.pnpId || '';
+        const manufacturer = p.manufacturer || '';
+        const vendorId = p.vendorId || '';
+        const productId = p.productId || '';
+
+        if (vendorId && vendorId.trim() !== '') return true;
+        if (productId && productId.trim() !== '') return true;
+        if (pnpId.toUpperCase().includes('USB')) return true;
+
+        if (/silicon|cp21|ch34|ftdi|arduino|raspberry|pico|prolific|mbed|ch91/i.test(manufacturer)) return true;
+
+        return false;
+    }
+
+    function findMatchingPort(boardId, ports) {
+        if (!ports || ports.length === 0) return null;
+
+        const usbPorts = ports.filter(isUsbPort);
+        if (usbPorts.length === 0) {
+            return null;
+        }
+
+        const normBoard = (boardId || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+        for (const port of usbPorts) {
+            const vid = (port.vendorId || '').toLowerCase();
+            const pid = (port.productId || '').toLowerCase();
+            const mfr = (port.manufacturer || '').toLowerCase();
+            const pnp = (port.pnpId || '').toLowerCase();
+
+            if (normBoard.includes('pico') || normBoard.includes('rp2040')) {
+                if (vid === '2e8a' || mfr.includes('raspberry') || mfr.includes('pico') || pnp.includes('2e8a')) {
+                    return port;
+                }
+            }
+
+            if (normBoard.includes('uno')) {
+                if (vid === '2341' || mfr.includes('arduino') || pnp.includes('2341')) {
+                    return port;
+                }
+            }
+
+            if (normBoard.includes('nano')) {
+                if (vid === '0403' || vid === '1a86' || mfr.includes('ftdi') || mfr.includes('wch') || pnp.includes('0403') || pnp.includes('1a86')) {
+                    return port;
+                }
+            }
+
+            if (normBoard.includes('esp32devkit') || normBoard.includes('esp31')) {
+                if (vid === '10c4' || vid === '1a86' || mfr.includes('silicon') || mfr.includes('cp21') || mfr.includes('wch') || pnp.includes('10c4') || pnp.includes('1a86')) {
+                    return port;
+                }
+            }
+
+            if (normBoard.includes('esp32s3')) {
+                if (vid === '303a' || vid === '10c4' || vid === '1a86' || mfr.includes('espressif') || mfr.includes('silicon') || mfr.includes('cp21') || mfr.includes('wch') || pnp.includes('303a') || pnp.includes('10c4') || pnp.includes('1a86')) {
+                    return port;
+                }
+            }
+        }
+
+        if (usbPorts.length === 1) {
+            return usbPorts[0];
+        }
+
+        for (const port of usbPorts) {
+            const mfr = (port.manufacturer || '').toLowerCase();
+            if (normBoard.includes('esp') && (mfr.includes('expressif') || mfr.includes('espressif') || mfr.includes('silicon') || mfr.includes('cp21') || mfr.includes('wch'))) {
+                return port;
+            }
+            if (normBoard.includes('arduino') && (mfr.includes('arduino') || mfr.includes('ftdi') || mfr.includes('wch'))) {
+                return port;
+            }
+        }
+
+        return usbPorts[0];
+    }
+
+    const checkConnectionCmd = vscode.commands.registerCommand(
+        'advayam.checkConnection',
+        async () => {
+            try {
+                const config = vscode.workspace.getConfiguration('advayam');
+                let configuredPort = config.get('port');
+                const boardId = config.get('board') || '';
+                const ports = await SerialPort.list();
+
+                if (configuredPort) {
+                    const isConnected = ports.some(p => p.path === configuredPort);
+                    if (isConnected) {
+                        return configuredPort;
+                    }
+                }
+
+                const matchedPort = findMatchingPort(boardId, ports);
+                if (matchedPort) {
+                    const matchedPath = matchedPort.path;
+                    if (matchedPath !== configuredPort) {
+                        const target = vscode.workspace.workspaceFolders ? vscode.ConfigurationTarget.Workspace : vscode.ConfigurationTarget.Global;
+                        await config.update('port', matchedPath, target);
+                    }
+                    return matchedPath;
+                }
+
+                return 'No Device';
+            } catch (error) {
+                return 'No Device';
+            }
+        }
+    );
+    context.subscriptions.push(checkConnectionCmd);
+
 	const disposable = vscode.commands.registerCommand(
 		'advayam.openWizard',
 		() =>
