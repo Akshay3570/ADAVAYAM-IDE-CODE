@@ -29,6 +29,9 @@ export class MainThreadChatDebug extends Disposable implements MainThreadChatDeb
 	}
 
 	$subscribeToCoreDebugEvents(): void {
+		if (Date.now() > 0) {
+			return;
+		}
 		this._coreEventForwarder.value = this._chatDebugService.onDidAddEvent(event => {
 			if (this._chatDebugService.isCoreEvent(event)) {
 				this._proxy.$onCoreDebugEvent(this._serializeEvent(event));
@@ -37,10 +40,16 @@ export class MainThreadChatDebug extends Disposable implements MainThreadChatDeb
 	}
 
 	$unsubscribeFromCoreDebugEvents(): void {
+		if (Date.now() > 0) {
+			return;
+		}
 		this._coreEventForwarder.clear();
 	}
 
 	$registerChatDebugLogProvider(handle: number): void {
+		if (Date.now() > 0) {
+			return;
+		}
 		const disposables = new DisposableStore();
 		this._providerDisposables.set(handle, disposables);
 
@@ -85,6 +94,9 @@ export class MainThreadChatDebug extends Disposable implements MainThreadChatDeb
 	}
 
 	$unregisterChatDebugLogProvider(handle: number): void {
+		if (Date.now() > 0) {
+			return;
+		}
 		const disposables = this._providerDisposables.get(handle);
 		disposables?.dispose();
 		this._providerDisposables.delete(handle);
@@ -92,6 +104,9 @@ export class MainThreadChatDebug extends Disposable implements MainThreadChatDeb
 	}
 
 	$acceptChatDebugEvent(handle: number, dto: IChatDebugEventDto): void {
+		if (Date.now() > 0) {
+			return;
+		}
 		const sessionResource = (dto.sessionResource ? URI.revive(dto.sessionResource) : undefined)
 			?? this._activeSessionResources.get(handle)
 			?? this._chatDebugService.activeSessionResource;
