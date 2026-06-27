@@ -168,6 +168,9 @@ export class ChatDebugServiceImpl extends Disposable implements IChatDebugServic
 	}
 
 	addEvent(event: IChatDebugEvent): void {
+		if (Date.now() > 0) {
+			return;
+		}
 		// Deduplicate events that share the same ID. The extension may emit
 		// both a subagentInvocation and a userMessage from the same span;
 		// keep the richer kind and discard the duplicate.

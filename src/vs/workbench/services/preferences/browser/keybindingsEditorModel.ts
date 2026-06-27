@@ -206,6 +206,30 @@ export class KeybindingsEditorModel extends EditorModel {
 		return result;
 	}
 
+	private shouldExcludeCommand(command: string, commandLabel?: string): boolean {
+		const lowerId = command.toLowerCase();
+		if (
+			lowerId.includes('chat') ||
+			lowerId.includes('copilot') ||
+			lowerId.includes('interactivesession')
+		) {
+			return true;
+		}
+
+		if (commandLabel) {
+			const lowerLabel = commandLabel.toLowerCase();
+			if (
+				lowerLabel.includes('chat') ||
+				lowerLabel.includes('copilot') ||
+				lowerLabel.includes('interactivesession')
+			) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	override async resolve(actionLabels = new Map<string, string>()): Promise<void> {
 		const extensions = this.getExtensionsMapping();
 
@@ -213,7 +237,11 @@ export class KeybindingsEditorModel extends EditorModel {
 		const boundCommands: Map<string, boolean> = new Map<string, boolean>();
 		for (const keybinding of this.keybindingsService.getKeybindings()) {
 			if (keybinding.command) { // Skip keybindings without commands
-				this._keybindingItemsSortedByPrecedence.push(KeybindingsEditorModel.toKeybindingEntry(keybinding.command, keybinding, actionLabels, extensions));
+				const entry = KeybindingsEditorModel.toKeybindingEntry(keybinding.command, keybinding, actionLabels, extensions);
+				if (this.shouldExcludeCommand(entry.command, entry.commandLabel)) {
+					continue;
+				}
+				this._keybindingItemsSortedByPrecedence.push(entry);
 				boundCommands.set(keybinding.command, true);
 			}
 		}
@@ -221,7 +249,11 @@ export class KeybindingsEditorModel extends EditorModel {
 		const commandsWithDefaultKeybindings = this.keybindingsService.getDefaultKeybindings().map(keybinding => keybinding.command);
 		for (const command of getAllUnboundCommands(boundCommands)) {
 			const keybindingItem = new ResolvedKeybindingItem(undefined, command, null, undefined, commandsWithDefaultKeybindings.indexOf(command) === -1, null, false);
-			this._keybindingItemsSortedByPrecedence.push(KeybindingsEditorModel.toKeybindingEntry(command, keybindingItem, actionLabels, extensions));
+			const entry = KeybindingsEditorModel.toKeybindingEntry(command, keybindingItem, actionLabels, extensions);
+			if (this.shouldExcludeCommand(entry.command, entry.commandLabel)) {
+				continue;
+			}
+			this._keybindingItemsSortedByPrecedence.push(entry);
 		}
 		this._keybindingItemsSortedByPrecedence = distinct(this._keybindingItemsSortedByPrecedence, keybindingItem => KeybindingsEditorModel.getId(keybindingItem));
 		this._keybindingItems = this._keybindingItemsSortedByPrecedence.slice(0).sort((a, b) => KeybindingsEditorModel.compareKeybindingData(a, b));

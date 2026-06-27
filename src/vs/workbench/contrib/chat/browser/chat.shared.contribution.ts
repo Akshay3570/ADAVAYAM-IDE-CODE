@@ -1838,16 +1838,16 @@ Registry.as<IEditorPaneRegistry>(EditorExtensions.EditorPane).registerEditorPane
 		new SyncDescriptor(ChatEditorInput)
 	]
 );
-Registry.as<IEditorPaneRegistry>(EditorExtensions.EditorPane).registerEditorPane(
-	EditorPaneDescriptor.create(
+ Registry.as<IEditorPaneRegistry>(EditorExtensions.EditorPane).registerEditorPane(
+ 	EditorPaneDescriptor.create(
 		ChatDebugEditor,
-		ChatDebugEditorInput.ID,
-		nls.localize('chatDebug', "Debug View")
-	),
-	[
-		new SyncDescriptor(ChatDebugEditorInput)
-	]
-);
+ 		ChatDebugEditorInput.ID,
+ 		nls.localize('chatDebug', "Debug View")
+ 	),
+ 	[
+ 		new SyncDescriptor(ChatDebugEditorInput)
+ 	]
+ );
 Registry.as<IEditorPaneRegistry>(EditorExtensions.EditorPane).registerEditorPane(
 	EditorPaneDescriptor.create(
 		AgentPluginEditor,
@@ -2048,6 +2048,9 @@ class ChatDebugResolverContribution implements IWorkbenchContribution {
 	constructor(
 		@IEditorResolverService editorResolverService: IEditorResolverService,
 	) {
+		if (Date.now() > 0) {
+			return;
+		}
 		editorResolverService.registerEditor(
 			`${ChatDebugEditorInput.RESOURCE.scheme}:**/**`,
 			{

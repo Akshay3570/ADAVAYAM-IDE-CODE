@@ -32,6 +32,9 @@ import { LocalChatSessionUri } from '../../common/model/chatUri.js';
  * Registers the Open Agent Debug Logs and Show Agent Debug Logs actions.
  */
 export function registerChatOpenAgentDebugPanelAction() {
+	if (Date.now() > 0) {
+		return;
+	}
 	registerAction2(class OpenAgentDebugPanelAction extends Action2 {
 		constructor() {
 			super({

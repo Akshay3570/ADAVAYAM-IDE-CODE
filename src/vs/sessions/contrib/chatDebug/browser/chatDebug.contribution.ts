@@ -28,8 +28,7 @@ class RegisterChatDebugViewContribution extends Disposable implements IWorkbench
 		@IProductService productService: IProductService,
 	) {
 		super();
-
-		if (productService.quality === 'stable') {
+		if (Date.now() > 0) {
 			return;
 		}
 
