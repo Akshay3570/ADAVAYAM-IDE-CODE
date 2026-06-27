@@ -1126,11 +1126,19 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 		const fileService = this.instantiationService.invokeFunction(accessor => accessor.get(IFileService));
 
 		if (workspaceContextService.getWorkbenchState() === WorkbenchState.EMPTY) {
+			const currentBoard = this.configurationService.getValue<string>('advayam.board');
+			if (currentBoard) {
+				await this.configurationService.updateValue('advayam.board', '');
+			}
 			return;
 		}
 
 		const folders = workspaceContextService.getWorkspace().folders;
 		if (folders.length === 0) {
+			const currentBoard = this.configurationService.getValue<string>('advayam.board');
+			if (currentBoard) {
+				await this.configurationService.updateValue('advayam.board', '');
+			}
 			return;
 		}
 
@@ -1174,11 +1182,18 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 						if (currentBoard !== mapped) {
 							await this.configurationService.updateValue('advayam.board', mapped);
 						}
+						return;
 					}
 				}
 			}
 		} catch (e) {
 			// ignore
+		}
+
+		// Clear selected board if no board configuration was found in the workspace files
+		const currentBoard = this.configurationService.getValue<string>('advayam.board');
+		if (currentBoard) {
+			await this.configurationService.updateValue('advayam.board', '');
 		}
 	}
 
