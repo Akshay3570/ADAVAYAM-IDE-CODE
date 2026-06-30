@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const RECENT_PROJECTS_KEY = 'advayam.recentProjects';
 let advayamTerminal;
+let isStartupCall = true;
 const { exec } = require('child_process');
 function checkPlatformIO() {
     return new Promise((resolve) => {
@@ -297,6 +298,13 @@ path.join(
 async function activate(context)
 {
     await verifyDependencies(context);
+    const workspace = vscode.workspace.workspaceFolders?.[0];
+    if (workspace) {
+        const iniPath = path.join(workspace.uri.fsPath, 'platformio.ini');
+        if (fs.existsSync(iniPath)) {
+            addRecentProject(context, workspace.uri.fsPath);
+        }
+    }
 function addRecentProject(context, projectPath)
 {
     let projects =
@@ -740,8 +748,32 @@ context.subscriptions.push(
 );
 	const disposable = vscode.commands.registerCommand(
 		'advayam.openWizard',
-		() =>
+		async () =>
 		{
+			const workspace = vscode.workspace.workspaceFolders?.[0];
+			if (isStartupCall) {
+				isStartupCall = false;
+				if (workspace) {
+					const recentProjects = getRecentProjects(context);
+					const isRecent = recentProjects.some(p => path.normalize(p) === path.normalize(workspace.uri.fsPath));
+					if (isRecent) {
+						let mainCppPath = path.join(workspace.uri.fsPath, 'src', 'main.cpp');
+						if (!fs.existsSync(mainCppPath)) {
+							mainCppPath = path.join(workspace.uri.fsPath, 'main.cpp');
+						}
+						if (fs.existsSync(mainCppPath)) {
+							try {
+								const doc = await vscode.workspace.openTextDocument(vscode.Uri.file(mainCppPath));
+								await vscode.window.showTextDocument(doc);
+							} catch (e) {
+								console.error(e);
+							}
+						}
+						return;
+					}
+				}
+			}
+
 			const panel = vscode.window.createWebviewPanel(
 				'advayamWizard',
 				'Advayam Project Wizard',
@@ -821,6 +853,7 @@ context.subscriptions.push(
 
                         if(folders)
                         {
+                            addRecentProject(context, folders[0].fsPath);
                             vscode.commands.executeCommand(
                                 'vscode.openFolder',
                                 folders[0],
