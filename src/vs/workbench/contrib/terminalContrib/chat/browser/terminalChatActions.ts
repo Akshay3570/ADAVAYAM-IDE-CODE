@@ -18,7 +18,7 @@ import { ChatAgentLocation, ChatConfiguration } from '../../../chat/common/const
 
 import { isDetachedTerminalInstance, ITerminalChatService, ITerminalEditorService, ITerminalGroupService, ITerminalInstance, ITerminalService } from '../../../terminal/browser/terminal.js';
 import { registerActiveXtermAction } from '../../../terminal/browser/terminalActions.js';
-import { TerminalContextMenuGroup } from '../../../terminal/browser/terminalMenus.js';
+// import { TerminalContextMenuGroup } from '../../../terminal/browser/terminalMenus.js';
 import { TerminalContextKeys } from '../../../terminal/common/terminalContextKey.js';
 import { MENU_TERMINAL_CHAT_WIDGET_STATUS, TerminalChatCommandId, TerminalChatContextKeys } from './terminalChat.js';
 import { IQuickInputService, IQuickPickItem } from '../../../../../platform/quickinput/common/quickInput.js';
@@ -34,28 +34,104 @@ import { TerminalChatAgentToolsSettingId } from '../../chatAgentTools/common/ter
 import { IMarkdownString } from '../../../../../base/common/htmlContent.js';
 import { AbstractInlineChatAction } from '../../../inlineChat/browser/inlineChatActions.js';
 
+// registerActiveXtermAction({
+// 	id: TerminalChatCommandId.Start,
+// 	title: localize2('startChat', 'Open Inline Chat'),
+// 	category: localize2('terminalCategory', "Terminal"),
+// 	keybinding: {
+// 		primary: KeyMod.CtrlCmd | KeyCode.KeyI,
+// 		when: ContextKeyExpr.and(TerminalContextKeys.focusInAny),
+// 		// HACK: Force weight to be higher than the extension contributed keybinding to override it until it gets replaced
+// 		weight: KeybindingWeight.ExternalExtension + 1, // KeybindingWeight.WorkbenchContrib,
+// 	},
+// 	f1: true,
+// 	precondition: ContextKeyExpr.and(
+// 		ChatContextKeys.enabled,
+// 		ContextKeyExpr.or(TerminalContextKeys.processSupported, TerminalContextKeys.terminalHasBeenCreated),
+// 		TerminalChatContextKeys.hasChatAgent
+// 	),
+// 	menu: {
+// 		id: MenuId.TerminalInstanceContext,
+// 		group: TerminalContextMenuGroup.Chat,
+// 		order: 2,
+// 		when: ChatContextKeys.enabled
+// 	},
+// 	run: (_xterm, _accessor, activeInstance, opts?: unknown) => {
+// 		if (isDetachedTerminalInstance(activeInstance)) {
+// 			return;
+// 		}
+
+// 		const contr = TerminalChatController.activeChatController || TerminalChatController.get(activeInstance);
+// 		if (!contr) {
+// 			return;
+// 		}
+
+// 		if (opts) {
+// 			function isValidOptionsObject(obj: unknown): obj is { query: string; isPartialQuery?: boolean } {
+// 				return typeof obj === 'object' && obj !== null && 'query' in obj && isString(obj.query);
+// 			}
+// 			opts = isString(opts) ? { query: opts } : opts;
+// 			if (isValidOptionsObject(opts)) {
+// 				contr.updateInput(opts.query, false);
+// 				if (!opts.isPartialQuery) {
+// 					contr.terminalChatWidget?.acceptInput();
+// 				}
+// 			}
+
+// 		}
+
+// 		contr.terminalChatWidget?.reveal();
+// 	}
+// });
+
+// 	id: TerminalChatCommandId.Start,
+// 	title: localize2('startChat', 'Open Inline Chat'),
+// 	category: localize2('terminalCategory', "Terminal"),
+// 	/* keybinding: {
+// 		primary: KeyMod.CtrlCmd | KeyCode.KeyI,
+// 		when: ContextKeyExpr.and(TerminalContextKeys.focusInAny),
+// 		// HACK: Force weight to be higher than the extension contributed keybinding to override it until it gets replaced
+// 		weight: KeybindingWeight.ExternalExtension + 1, // KeybindingWeight.WorkbenchContrib,
+// 	}, */
+// 	f1: false,
+// 	precondition: ContextKeyExpr.and(
+// 		ChatContextKeys.enabled,
+// 		ContextKeyExpr.or(TerminalContextKeys.processSupported, TerminalContextKeys.terminalHasBeenCreated),
+// 		TerminalChatContextKeys.hasChatAgent
+// 	),
+// 	/* menu: {
+// 		id: MenuId.TerminalInstanceContext,
+// 		group: TerminalContextMenuGroup.Chat,
+// 		order: 2,
+// 		when: ChatContextKeys.enabled
+// 	}, */
+// 	run: (_xterm, _accessor, activeInstance, opts?: unknown) => {
+//         // ...
+// 	}
+// });
+
 registerActiveXtermAction({
 	id: TerminalChatCommandId.Start,
 	title: localize2('startChat', 'Open Inline Chat'),
 	category: localize2('terminalCategory', "Terminal"),
-	keybinding: {
+	/* keybinding: {
 		primary: KeyMod.CtrlCmd | KeyCode.KeyI,
 		when: ContextKeyExpr.and(TerminalContextKeys.focusInAny),
 		// HACK: Force weight to be higher than the extension contributed keybinding to override it until it gets replaced
 		weight: KeybindingWeight.ExternalExtension + 1, // KeybindingWeight.WorkbenchContrib,
-	},
-	f1: true,
+	}, */
+	f1: false,
 	precondition: ContextKeyExpr.and(
 		ChatContextKeys.enabled,
 		ContextKeyExpr.or(TerminalContextKeys.processSupported, TerminalContextKeys.terminalHasBeenCreated),
 		TerminalChatContextKeys.hasChatAgent
 	),
-	menu: {
+	/* menu: {
 		id: MenuId.TerminalInstanceContext,
 		group: TerminalContextMenuGroup.Chat,
 		order: 2,
 		when: ChatContextKeys.enabled
-	},
+	}, */
 	run: (_xterm, _accessor, activeInstance, opts?: unknown) => {
 		if (isDetachedTerminalInstance(activeInstance)) {
 			return;

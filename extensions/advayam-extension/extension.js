@@ -43,7 +43,7 @@ function installPlatformIO(terminal) {
                 vscode.window.showInformationMessage('PlatformIO CLI installed successfully!');
                 resolve(true);
             } else {
-                // Try alternative installation method
+                // alternative installation method
                 terminal.sendText('python -m pip install platformio');
                 setTimeout(async () => {
                     const retryInstalled = await checkPlatformIO();
@@ -58,14 +58,38 @@ function installPlatformIO(terminal) {
             }
         }, 45000);
     });
+}    
+function getAdvayamTerminal()
+{
+    if(!advayamTerminal)
+    {
+        advayamTerminal =
+        vscode.window.createTerminal(
+            'Advayam'
+        );
+    }
+
+    return advayamTerminal;
 }
+async function verifyDependencies(context)
+{
+    const pythonVerified =
+        context.globalState.get(
+            'advayam.pythonVerified',
+            false
+        );
 
-(async () => {
+    const platformioVerified =
+        context.globalState.get(
+            'advayam.platformioVerified',
+            false
+        );
     try {
-        const pythonInstalled = await checkPython();
-
-        if (!pythonInstalled) {
-            // Install Python
+        
+        if(!pythonVerified)
+        {
+            const pythonInstalled = await checkPython();    
+            if (!pythonInstalled) {
             vscode.window.showInformationMessage(
                 'Python is required for Advayam. Installing now...'
             );
@@ -74,9 +98,7 @@ function installPlatformIO(terminal) {
             terminal.show(true);
             
             terminal.sendText('winget install Python.Python.3.13 --accept-package-agreements --accept-source-agreements');
-            // terminal.sendText('echo "Python installation in progress. Please wait..."');
             
-            // Wait for Python installation to complete
             await new Promise((resolve) => {
                 setTimeout(async () => {
                     const installed = await checkPython();
@@ -89,11 +111,16 @@ function installPlatformIO(terminal) {
                     }
                 }, 30000);
             });
-        } else {
-            vscode.window.showInformationMessage('Python is installed.');
-        }
+            }
+            await context.globalState.update(
+        'advayam.pythonVerified',
+        true
+    );
+}
+        
 
-        // Check and install PlatformIO
+        if(!platformioVerified)
+        {
         const pioInstalled = await checkPlatformIO();
         
         if (!pioInstalled) {
@@ -110,9 +137,15 @@ function installPlatformIO(terminal) {
             
             // Install PlatformIO
             await installPlatformIO(terminal);
-        } else {
-            vscode.window.showInformationMessage('PlatformIO CLI is installed.');
         }
+         await context.globalState.update(
+        'advayam.platformioVerified',
+        true
+    );
+}
+        //  else {
+        //     vscode.window.showInformationMessage('PlatformIO CLI is installed.');
+        // }
 
     } catch (error) {
         vscode.window.showErrorMessage(
@@ -120,19 +153,6 @@ function installPlatformIO(terminal) {
         );
         console.error('Setup error:', error);
     }
-})();
-    
-function getAdvayamTerminal()
-{
-    if(!advayamTerminal)
-    {
-        advayamTerminal =
-        vscode.window.createTerminal(
-            'Advayam'
-        );
-    }
-
-    return advayamTerminal;
 }
 async function promptReplaceMainFile(templateFile)
 {
@@ -276,30 +296,7 @@ path.join(
 
 async function activate(context)
 {
-    const pythonVerified =
-context.globalState.get('advayam.pythonVerified');
-
-const pioVerified =
-context.globalState.get('advayam.pioVerified');
-if (!pythonVerified)
-{
-    await checkPython();
-
-    await context.globalState.update(
-        'advayam.pythonVerified',
-        true
-    );
-}
-
-if (!pioVerified)
-{
-    await checkPlatformIO();
-
-    await context.globalState.update(
-        'advayam.platformioVerified',
-        true
-    );
-}
+    await verifyDependencies(context);
 function addRecentProject(context, projectPath)
 {
     let projects =
