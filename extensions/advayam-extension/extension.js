@@ -6,7 +6,122 @@ const fs = require('fs');
 const path = require('path');
 const RECENT_PROJECTS_KEY = 'advayam.recentProjects';
 let advayamTerminal;
+const { exec } = require('child_process');
+function checkPlatformIO() {
+    return new Promise((resolve) => {
+        exec('pio --version', (error) => {
+            resolve(!error);
+        });
+    });
+}
+function checkPython() {
+    return new Promise((resolve) => {
+        exec('where python', (error, stdout) => {
+            if (error) {
+                resolve(false);
+                return;
+            }
 
+            if (stdout.includes('Python313')) {
+                resolve(true);
+            } else {
+                resolve(false);
+            }
+        });
+    });
+}
+
+function installPlatformIO(terminal) {
+    return new Promise((resolve) => {
+        terminal.sendText('pip install platformio');
+        terminal.sendText('echo "Installing PlatformIO CLI..."');
+        
+        // Check after 45 seconds if PlatformIO is installed
+        setTimeout(async () => {
+            const installed = await checkPlatformIO();
+            if (installed) {
+                vscode.window.showInformationMessage('PlatformIO CLI installed successfully!');
+                resolve(true);
+            } else {
+                // Try alternative installation method
+                terminal.sendText('python -m pip install platformio');
+                setTimeout(async () => {
+                    const retryInstalled = await checkPlatformIO();
+                    if (retryInstalled) {
+                        vscode.window.showInformationMessage('PlatformIO CLI installed successfully!');
+                        resolve(true);
+                    } else {
+                        vscode.window.showWarningMessage('PlatformIO CLI installation could not be verified.');
+                        resolve(false);
+                    }
+                }, 30000);
+            }
+        }, 45000);
+    });
+}
+
+(async () => {
+    try {
+        const pythonInstalled = await checkPython();
+
+        if (!pythonInstalled) {
+            // Install Python
+            vscode.window.showInformationMessage(
+                'Python is required for Advayam. Installing now...'
+            );
+            
+            const terminal = vscode.window.createTerminal('Advayam Setup');
+            terminal.show(true);
+            
+            terminal.sendText('winget install Python.Python.3.13 --accept-package-agreements --accept-source-agreements');
+            // terminal.sendText('echo "Python installation in progress. Please wait..."');
+            
+            // Wait for Python installation to complete
+            await new Promise((resolve) => {
+                setTimeout(async () => {
+                    const installed = await checkPython();
+                    if (installed) {
+                        vscode.window.showInformationMessage('Python installed successfully!');
+                        resolve();
+                    } else {
+                        vscode.window.showWarningMessage('Python installation could not be verified.');
+                        resolve();
+                    }
+                }, 30000);
+            });
+        } else {
+            vscode.window.showInformationMessage('Python is installed.');
+        }
+
+        // Check and install PlatformIO
+        const pioInstalled = await checkPlatformIO();
+        
+        if (!pioInstalled) {
+            vscode.window.showInformationMessage(
+                'PlatformIO CLI is required. Installing now...'
+            );
+            
+            // Get or create terminal
+            let terminal = vscode.window.terminals.find(t => t.name === 'Advayam Setup');
+            if (!terminal) {
+                terminal = vscode.window.createTerminal('Advayam Setup');
+            }
+            terminal.show(true);
+            
+            // Install PlatformIO
+            await installPlatformIO(terminal);
+        } else {
+            vscode.window.showInformationMessage('PlatformIO CLI is installed.');
+        }
+
+    } catch (error) {
+        vscode.window.showErrorMessage(
+            `Advayam setup error: ${error.message}`
+        );
+        console.error('Setup error:', error);
+    }
+})();
+    
 function getAdvayamTerminal()
 {
     if(!advayamTerminal)
@@ -159,25 +274,31 @@ path.join(
     }
 }
 
-function activate(context)
+async function activate(context)
 {
-  const { exec } = require('child_process');
+    const pythonVerified =
+context.globalState.get('advayam.pythonVerified');
 
-function checkPython() {
-    return new Promise((resolve) => {
-        exec('where python', (error, stdout) => {
-            if (error) {
-                resolve(false);
-                return;
-            }
+const pioVerified =
+context.globalState.get('advayam.pioVerified');
+if (!pythonVerified)
+{
+    await checkPython();
 
-            if (stdout.includes('Python313')) {
-                resolve(true);
-            } else {
-                resolve(false);
-            }
-        });
-    });
+    await context.globalState.update(
+        'advayam.pythonVerified',
+        true
+    );
+}
+
+if (!pioVerified)
+{
+    await checkPlatformIO();
+
+    await context.globalState.update(
+        'advayam.platformioVerified',
+        true
+    );
 }
 function addRecentProject(context, projectPath)
 {
@@ -209,105 +330,6 @@ function getRecentProjects(context)
         []
     );
 }
-function checkPlatformIO() {
-    return new Promise((resolve) => {
-        exec('pio --version', (error) => {
-            resolve(!error);
-        });
-    });
-}
-
-function installPlatformIO(terminal) {
-    return new Promise((resolve) => {
-        terminal.sendText('pip install platformio');
-        terminal.sendText('echo "Installing PlatformIO CLI..."');
-        
-        // Check after 45 seconds if PlatformIO is installed
-        setTimeout(async () => {
-            const installed = await checkPlatformIO();
-            if (installed) {
-                vscode.window.showInformationMessage('PlatformIO CLI installed successfully!');
-                resolve(true);
-            } else {
-                // Try alternative installation method
-                terminal.sendText('python -m pip install platformio');
-                setTimeout(async () => {
-                    const retryInstalled = await checkPlatformIO();
-                    if (retryInstalled) {
-                        vscode.window.showInformationMessage('✅ PlatformIO CLI installed successfully!');
-                        resolve(true);
-                    } else {
-                        vscode.window.showWarningMessage('PlatformIO CLI installation could not be verified.');
-                        resolve(false);
-                    }
-                }, 30000);
-            }
-        }, 45000);
-    });
-}
-
-(async () => {
-    try {
-        const pythonInstalled = await checkPython();
-
-        if (!pythonInstalled) {
-            // Install Python
-            vscode.window.showInformationMessage(
-                'Python is required for Advayam. Installing now...'
-            );
-            
-            const terminal = vscode.window.createTerminal('Advayam Setup');
-            terminal.show(true);
-            
-            terminal.sendText('winget install Python.Python.3.13 --accept-package-agreements --accept-source-agreements');
-            // terminal.sendText('echo "Python installation in progress. Please wait..."');
-            
-            // Wait for Python installation to complete
-            await new Promise((resolve) => {
-                setTimeout(async () => {
-                    const installed = await checkPython();
-                    if (installed) {
-                        vscode.window.showInformationMessage('Python installed successfully!');
-                        resolve();
-                    } else {
-                        vscode.window.showWarningMessage('Python installation could not be verified.');
-                        resolve();
-                    }
-                }, 30000);
-            });
-        } else {
-            vscode.window.showInformationMessage('Python is already installed.');
-        }
-
-        // Check and install PlatformIO
-        const pioInstalled = await checkPlatformIO();
-        
-        if (!pioInstalled) {
-            vscode.window.showInformationMessage(
-                'PlatformIO CLI is required. Installing now...'
-            );
-            
-            // Get or create terminal
-            let terminal = vscode.window.terminals.find(t => t.name === 'Advayam Setup');
-            if (!terminal) {
-                terminal = vscode.window.createTerminal('Advayam Setup');
-            }
-            terminal.show(true);
-            
-            // Install PlatformIO
-            await installPlatformIO(terminal);
-        } else {
-            vscode.window.showInformationMessage('PlatformIO CLI is already installed.');
-        }
-
-    } catch (error) {
-        vscode.window.showErrorMessage(
-            `Advayam setup error: ${error.message}`
-        );
-        console.error('Setup error:', error);
-    }
-})();
-    
     class SectionItem extends vscode.TreeItem
     {
         constructor(label)
@@ -718,121 +740,7 @@ context.subscriptions.push(
 
     context.subscriptions.push(
         openPlatformioCmd
-    );
-
-    function isUsbPort(p) {
-        const pnpId = p.pnpId || '';
-        const manufacturer = p.manufacturer || '';
-        const vendorId = p.vendorId || '';
-        const productId = p.productId || '';
-
-        if (vendorId && vendorId.trim() !== '') return true;
-        if (productId && productId.trim() !== '') return true;
-        if (pnpId.toUpperCase().includes('USB')) return true;
-
-        if (/silicon|cp21|ch34|ftdi|arduino|raspberry|pico|prolific|mbed|ch91/i.test(manufacturer)) return true;
-
-        return false;
-    }
-
-    function findMatchingPort(boardId, ports) {
-        if (!ports || ports.length === 0) return null;
-
-        const usbPorts = ports.filter(isUsbPort);
-        if (usbPorts.length === 0) {
-            return null;
-        }
-
-        const normBoard = (boardId || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-
-        for (const port of usbPorts) {
-            const vid = (port.vendorId || '').toLowerCase();
-            const pid = (port.productId || '').toLowerCase();
-            const mfr = (port.manufacturer || '').toLowerCase();
-            const pnp = (port.pnpId || '').toLowerCase();
-
-            if (normBoard.includes('pico') || normBoard.includes('rp2040')) {
-                if (vid === '2e8a' || mfr.includes('raspberry') || mfr.includes('pico') || pnp.includes('2e8a')) {
-                    return port;
-                }
-            }
-
-            if (normBoard.includes('uno')) {
-                if (vid === '2341' || mfr.includes('arduino') || pnp.includes('2341')) {
-                    return port;
-                }
-            }
-
-            if (normBoard.includes('nano')) {
-                if (vid === '0403' || vid === '1a86' || mfr.includes('ftdi') || mfr.includes('wch') || pnp.includes('0403') || pnp.includes('1a86')) {
-                    return port;
-                }
-            }
-
-            if (normBoard.includes('esp32devkit') || normBoard.includes('esp31')) {
-                if (vid === '10c4' || vid === '1a86' || mfr.includes('silicon') || mfr.includes('cp21') || mfr.includes('wch') || pnp.includes('10c4') || pnp.includes('1a86')) {
-                    return port;
-                }
-            }
-
-            if (normBoard.includes('esp32s3')) {
-                if (vid === '303a' || vid === '10c4' || vid === '1a86' || mfr.includes('espressif') || mfr.includes('silicon') || mfr.includes('cp21') || mfr.includes('wch') || pnp.includes('303a') || pnp.includes('10c4') || pnp.includes('1a86')) {
-                    return port;
-                }
-            }
-        }
-
-        if (usbPorts.length === 1) {
-            return usbPorts[0];
-        }
-
-        for (const port of usbPorts) {
-            const mfr = (port.manufacturer || '').toLowerCase();
-            if (normBoard.includes('esp') && (mfr.includes('expressif') || mfr.includes('espressif') || mfr.includes('silicon') || mfr.includes('cp21') || mfr.includes('wch'))) {
-                return port;
-            }
-            if (normBoard.includes('arduino') && (mfr.includes('arduino') || mfr.includes('ftdi') || mfr.includes('wch'))) {
-                return port;
-            }
-        }
-
-        return usbPorts[0];
-    }
-
-    const checkConnectionCmd = vscode.commands.registerCommand(
-        'advayam.checkConnection',
-        async () => {
-            try {
-                const config = vscode.workspace.getConfiguration('advayam');
-                let configuredPort = config.get('port');
-                const boardId = config.get('board') || '';
-                const ports = await SerialPort.list();
-
-                if (configuredPort) {
-                    const isConnected = ports.some(p => p.path === configuredPort);
-                    if (isConnected) {
-                        return configuredPort;
-                    }
-                }
-
-                const matchedPort = findMatchingPort(boardId, ports);
-                if (matchedPort) {
-                    const matchedPath = matchedPort.path;
-                    if (matchedPath !== configuredPort) {
-                        const target = vscode.workspace.workspaceFolders ? vscode.ConfigurationTarget.Workspace : vscode.ConfigurationTarget.Global;
-                        await config.update('port', matchedPath, target);
-                    }
-                    return matchedPath;
-                }
-
-                return 'No Device';
-            } catch (error) {
-                return 'No Device';
-            }
-        }
-    );
-    context.subscriptions.push(checkConnectionCmd);
-
+);
 	const disposable = vscode.commands.registerCommand(
 		'advayam.openWizard',
 		() =>
